@@ -1,0 +1,2593 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<title>Introduction to AI and ML</title>
+	<link rel="stylesheet" href="../../dist/reset.css">
+	<link rel="stylesheet" href="../../dist/reveal.css">
+	<link rel="stylesheet" href="../../dist/theme/black.css">
+	<link rel="stylesheet" href="../../plugin/highlight/monokai.css">
+	<style>
+		.reveal:focus {
+			outline: none;
+		}
+
+		.reveal *:focus {
+			outline: none;
+		}
+
+		.reveal * {
+			caret-color: transparent;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="reveal">
+		<div class="slides">
+			<!-- #region Temat - Wprowadzenie -->
+
+			<section>
+				<h1>Introduction to AI and ML</h1>
+				<p>Basic concepts and differences</p>
+				<aside class="notes">
+					Welcome participants, present the agenda for the day. Encourage active participation.
+					Remind them that this training is for everyone, regardless of skill level.
+					Today we will talk about AI and ML. There will be no formulas, just common sense, real-life examples, and a bit of
+					fun. We will talk about robots that may not cook, but are getting better at writing emails and code.
+				</aside>
+			</section>
+
+			<section>
+				<h2>📅 Agenda – Day 1</h2>
+				<div style="display: flex; flex-wrap: wrap; gap: 3em; font-size: 0.55em;">
+					<div style="flex: 1; min-width: 300px;">
+						<ul>
+							<li class="fragment"><strong>09:00–10:15</strong> – Introduction to AI and ML
+								<ul>
+									<li>What is AI and where is it used</li>
+									<li>AI decision simulation (exercise)</li>
+									<li>What is ML, DL, and neural networks</li>
+									<li>Generative AI – examples</li>
+								</ul>
+							</li>
+							<li class="fragment"><strong>10:15–10:45</strong> – History of AI – why now?</li>
+							<li class="fragment"><strong>10:45–11:05</strong> – AI vs humans + exercise</li>
+							<li class="fragment"><strong>11:05–11:20</strong> – ☕ Coffee break</li>
+							<li class="fragment"><strong>11:20–12:45</strong> – ML model creation process – part 1
+								<ul>
+									<li>Process stages (from data to deployment)</li>
+									<li>Exercises: decision design + dirty data</li>
+								</ul>
+							</li>
+							<li class="fragment"><strong>12:45–13:30</strong> – 🍽️ Lunch break</li>
+						</ul>
+					</div>
+					<div style="flex: 1; min-width: 300px;">
+						<ul>
+							<li class="fragment"><strong>13:30–14:05</strong> – ML process – part 2
+								<ul>
+									<li>Model training and effectiveness evaluation</li>
+									<li>Deployment and monitoring</li>
+								</ul>
+							</li>
+							<li class="fragment"><strong>14:05–14:30</strong> – Designing your own ML project</li>
+							<li class="fragment"><strong>14:30–15:15</strong> – ML demo in practice
+								<ul>
+									<li>Colab: SPAM/NOT-SPAM classifier</li>
+									<li>Exercise: your own texts</li>
+								</ul>
+							</li>
+							<li class="fragment"><strong>15:15–15:30</strong> – ☕ Second coffee break</li>
+							<li class="fragment"><strong>15:30–16:15</strong> – Types of machine learning
+								<ul>
+									<li>Supervised, Unsupervised, Reinforcement</li>
+									<li>Type recognition quiz</li>
+								</ul>
+							</li>
+							<li class="fragment"><strong>16:15–16:45</strong> – Case studies and reflection
+								<ul>
+									<li>Unconventional uses of AI</li>
+									<li>Day retrospective</li>
+								</ul>
+							</li>
+							<li class="fragment"><strong>16:45–17:00</strong> – Day 2 preview + questions</li>
+						</ul>
+					</div>
+				</div>
+				<aside class="notes">
+					<p>The second coffee is now after the demo – which is the ideal moment when the group's concentration drops, but
+						a new block is about to start.</p>
+					<p>Mention: "The agenda has some buffer – if any part is more engaging, we'll adjust
+						flexibly."</p>
+				</aside>
+			</section>
+
+			<section>
+
+				<section>
+					<h2>What is AI?</h2>
+					<ul>
+						<li class="fragment">Artificial Intelligence (AI) – machines imitating human intelligence
+						</li>
+						<li class="fragment">Decisions, reasoning, pattern recognition</li>
+						<li class="fragment">Used in: games, robotics, data analysis</li>
+					</ul>
+					<aside class="notes">
+						Give examples of AI from everyday life. Ask participants where they recently encountered AI.
+						Imagine a machine that can recognize a cat in a photo, chat with you online,
+						or play chess like a champion. AI is not a specific technology – it is an umbrella concept for various
+						'smart' algorithms.
+					</aside>
+				</section>
+
+				<section style="font-size: 0.9em;">
+					<h2>🔍 Where can AI work in a company?</h2>
+					<ul>
+						<li class="fragment">🤖 Customer service: ticket classification, sentiment analysis</li>
+						<li class="fragment">📈 Sales and marketing: lead scoring, customer segmentation</li>
+						<li class="fragment">🛠️ IT: ticket automation, anomaly detection</li>
+						<li class="fragment">📦 Logistics: demand forecasting, route optimization</li>
+					</ul>
+					<p class="fragment" style="margin-top: 1em;">👉 In the chat: <strong>where could AI help in your
+							work?</strong></p>
+					<aside class="notes">
+						<p>🔹 Start by showing that AI is not only the domain of tech giants. Many companies,
+							even very traditional ones, implement AI "quietly" in everyday processes. Give an example, e.g.,
+							a small courier company that uses a simple algorithm for route optimization, even though nobody
+							there talks about "artificial intelligence" on a daily basis.</p>
+
+						<p>🔹 Go through each point on the slide:</p>
+						<ul>
+							<li><strong>Customer service:</strong> AI can automatically assign tickets to
+								the appropriate teams or analyze the tone of chat conversations and alert when a customer is
+								upset.</li>
+							<li><strong>Sales and marketing:</strong> Lead scoring, i.e., predicting which customer
+								is more likely to make a purchase. AI also helps group customers into segments (e.g.,
+								promotions for new vs. loyal customers).</li>
+							<li><strong>IT:</strong> AI analyzes service tickets and automatically classifies them
+								or detects anomalies in systems before a human can react.</li>
+							<li><strong>Logistics:</strong> Predicting when a given warehouse will need new
+								supplies, or how to optimize delivery routes in real time.</li>
+						</ul>
+
+						<p>🔹 Pause for a moment on <strong>IT ticket automation</strong> – you can
+							say that companies used to hire people just to categorize tickets. Today, a simple ML model
+							increasingly does this. It often works so smoothly that users don't even
+							know that the "person" initially reading their ticket was a machine.</p>
+
+						<p>🔹 Anecdote: In one large corporation, AI was implemented for initial IT ticket classification.
+							Initially, employees were not informed about the change. During the first two months, the number
+							of complaints about response time... dropped by 15%. Why? AI immediately routed tickets to
+							the appropriate teams, whereas previously this was done on rotation by the least experienced employee.</p>
+
+						<p>🔹 Engagement: Move to the question: 👉 "Where could AI help in your work?" Encourage
+							participants to type ideas in the chat. If the conversation slows down, you can suggest
+							some inspiration: email management, test report analysis, task prioritization in
+							projects.</p>
+
+						<p>🔹 If you have time, you can propose a quick poll: "Do you see potential
+							for implementing AI in customer service / sales / IT / logistics at your workplace? (React with emoji or in
+							the chat)"</p>
+					</aside>
+				</section>
+
+			</section>
+
+			<section style="font-size: 0.8em;">
+				<h2>AI Decision Simulation</h2>
+				<p><strong>👉 In what cases does AI make decisions in your work?</strong></p>
+				<p class="fragment">Work in a group or individually: design a decision-making process by
+					AI in a chosen scenario:</p>
+				<ul>
+
+					<li class="fragment">1. AI in a recommendation system (e.g., product selection).</li>
+					<li class="fragment">2. AI in an automatic IT ticket classification system.</li>
+					<li class="fragment">3. AI in company resource management (e.g., project priority selection).</li>
+				</ul>
+				<ul style="margin-top: 1em;">
+					<li class="fragment">Think about: Where can errors occur? What are the potential consequences? How can
+						you safeguard against them?</li>
+				</ul>
+				<p class="fragment" style="margin-top: 1em;">➡️ 10 minutes of work + 5 minutes of presenting results</p>
+				<aside class="notes">
+					<p><strong>Introduction:</strong><br>
+						In this exercise, we will move from theoretical AI design to practical thinking about
+						risks and responsibility.
+						We will split into small groups, or if someone prefers, they can work individually.<br>
+						I want everyone to be able to engage at their own pace — if someone prefers to
+						analyze a chosen scenario on their own, that is fine.
+					</p>
+
+					<p><strong>Instructions:</strong><br>
+						1️⃣ Choose one of the scenarios:<br>
+						&nbsp;&nbsp;- Product recommendations,<br>
+						&nbsp;&nbsp;- IT ticket classification,<br>
+						&nbsp;&nbsp;- Project priority management.<br>
+						2️⃣ Analyze:<br>
+						&nbsp;&nbsp;- Where can AI make a mistake?<br>
+						&nbsp;&nbsp;- What could be the consequences of such a decision?<br>
+						&nbsp;&nbsp;- How can the system be safeguarded (e.g., additional tests, safety rules,
+						monitoring)?<br>
+					</p>
+
+					<p><strong>Moderation tips:</strong><br>
+						🔹 Remind that risks can be both technical (e.g., incorrect classification) and business-related
+						(e.g., losing a customer due to a bad recommendation).<br>
+						🔹 If you see that groups are having difficulty starting — suggest one risk to
+						get started.<br>
+						🔹 Make sure that people working solo also feel visible: at the end, you can ask
+						volunteers from groups and solo workers to share their most interesting finding.
+					</p>
+
+					<p><strong>Anecdote to weave in:</strong><br>
+						You can mention the story about Amazon's recruitment system, which trained AI on
+						historical data — because the data was biased (favoring male candidates), the AI
+						automatically started rejecting women's applications.
+						This error was only discovered after several months of the system being in operation.
+						👉 Moral: even great-looking AI decisions can hide risks if we don't have good oversight
+						and testing.
+					</p>
+
+					<p><strong>Closing the activity:</strong><br>
+						After 10 minutes of work, invite each group or selected individuals to briefly present 1-2
+						points.
+						Try to reinforce answers ("great example", "very accurate risk"), even if they are
+						obvious — it is important that everyone feels their contribution is valuable.
+					</p>
+				</aside>
+
+			</section>
+
+			<section>
+				<h2>☕ Coffee break – 15 minutes</h2>
+				<p class="fragment">Time for coffee!<br> We're back at ~11:53</p>
+				<aside class="notes">
+					Coffee break: 15 minutes – check if there is fresh coffee and pastries.
+				</aside>
+			</section>
+
+
+			<section>
+				<section style="font-size: 0.9em;">
+					<h2>🧠 What is Machine Learning?</h2>
+					<ul>
+						<li class="fragment">Machine Learning (ML) – a subfield of artificial intelligence</li>
+						<li class="fragment">Machines learn from data – without manually programming rules
+						</li>
+						<li class="fragment">The model creates "its own" rules based on examples and experience</li>
+					</ul>
+					<p class="fragment" style="margin-top: 1em;">👉 Imagine: you don't write instructions, you just
+						show
+						examples!</p>
+					<p class="fragment" style="font-size: 2em; text-align: center;">🐕</p>
+					<aside class="notes">
+						Start with the question: "Who has ever tried to teach a dog tricks?" – this is a great analogy.
+						<br><br>
+						In machine learning, we also don't directly say: "If you wave your paw, you'll get a treat."
+						Instead – we let the dog (model) try and reward good behavior.
+						<br><br>
+						Similarly in ML: instead of writing hundreds of rules to detect spam, we show examples of emails: which
+						are
+						spam and which are not.
+						The model extracts rules on its own based on the data.
+						<br><br>
+						Anecdote: when Google started training cat recognition algorithms on YouTube, it turned out that
+						the models learned what a "cat" is simply by watching thousands of videos – without definitions or
+						instructions.
+						<br><br>
+						Summarize: ML is not about coding rules, but building experience through examples.
+					</aside>
+				</section>
+				<section data-auto-animate>
+					<h2>🧪 Machine Learning... meaning?</h2>
+					<p class="fragment" style="text-align: center; font-size: 1.1em;">
+						If ML were a coworker, it would be...?
+					</p>
+					<p class="fragment" style="text-align: center; margin-top: 1em;">
+						👏 The one who learns from mistakes<br>
+						👍 The one who needs lots of data to understand anything<br>
+						😂 The one who guesses, but sometimes gets it right
+					</p>
+				</section>
+
+			</section>
+
+
+			<section>
+				<section style="font-size: 0.9em;">
+					<h2>🤔 AI vs ML – what's it all about?</h2>
+					<p class="fragment" style="text-align: center;">"Every ML is AI, but not every AI is ML!"</p>
+					<table style="margin-top: 1em;">
+						<tr>
+							<th>🧠 AI</th>
+							<th>📈 ML</th>
+						</tr>
+						<tr class="fragment">
+							<td>Broad concept: machines imitate intelligence</td>
+							<td>Specialization: they learn from data</td>
+						</tr>
+						<tr class="fragment">
+							<td>Can work on rules (e.g., "if... then...")</td>
+							<td>No manually set rules – learns patterns</td>
+						</tr>
+						<tr class="fragment">
+							<td>Simulates thinking, reasoning, planning</td>
+							<td>Recognizes patterns and predicts outcomes</td>
+						</tr>
+					</table>
+					<p class="fragment" style="margin-top: 1em; text-align: center;">👉 Who already knew this
+						difference?
+						React 👍 / 👎 on Zoom!</p>
+					<aside class="notes">
+						<p><strong>Intro:</strong> Tell participants that we often encounter these terms being used
+							interchangeably.
+							Today we will distinguish them with a simple example.</p>
+						<p><strong>Explanation:</strong> AI is an umbrella concept – like "sport" – under it we have various
+							disciplines, and ML is one of them, like running in sport.</p>
+						<p><strong>Storytelling:</strong> Let's imagine AI as a chef – sometimes cooking by
+							recipe
+							(rules), and sometimes experimenting, learning from mistakes (ML).
+							ML is the experimenting chef who tries different ingredients and observes what tastes
+							best.</p>
+						<p><strong>Engagement:</strong> Invite them to click the 👍 reaction if they previously knew this
+							distinction or 👎 if it is something new for them.
+							A moment of relaxation, maybe also encourage a short comment in the chat "what surprised you?".
+						</p>
+						<p><strong>Transition:</strong> After getting a few answers, smoothly transition to how
+							machine learning works in practice.</p>
+					</aside>
+				</section>
+				<section data-auto-animate>
+					<h2>👨‍🍳 AI as a chef</h2>
+					<p class="fragment" style="text-align: center; font-size: 1.1em;">
+						Was your last project more: "by the recipe" or "experimental"? 🍳
+					</p>
+					<p class="fragment" style="text-align: center; margin-top: 1em;">
+						👍 Recipe &nbsp;&nbsp;&nbsp; 😮 A bit freestyle &nbsp;&nbsp;&nbsp; 🎉 Total improvisation
+					</p>
+				</section>
+
+			</section>
+
+			<section style="font-size: 0.9em;">
+				<h2>🧠 Deep Learning (DL)</h2>
+				<p class="fragment" style="text-align: center;">"When you have too much data for regular ML – enter
+					Deep Learning!"</p>
+				<ul style="margin-top: 1em;">
+					<li class="fragment">Deep Learning = ML based on neural networks</li>
+					<li class="fragment">Structures inspired by the structure and function of the human brain</li>
+					<li class="fragment">Used in image recognition, speech, text, and many others</li>
+				</ul>
+
+				<aside class="notes">
+					<p><strong>Intro:</strong> Start with a light comparison – ML is like a teacher teaching children
+						rules,
+						and Deep Learning is like children learning on their own through observation and experience.</p>
+
+					<p><strong>Explanation:</strong> Deep Learning is a technique that allows AI to "see", "hear"
+						and "understand" very complex data.
+						Instead of simple instructions – the system builds its own representations of reality at many
+						levels of complexity.</p>
+
+					<p><strong>Storytelling:</strong> Imagine that you are learning to recognize animals.
+						At first, you distinguish a dog from a cat by looking at ear size or muzzle shape (simple features).
+						But the more images you see, the more you create complex concepts in your head: "cat-like
+						elegance", "dog-like enthusiasm".
+						Deep Learning works similarly – it creates its own, deep representations without our help.</p>
+
+					<p><strong>Engagement:</strong> If you have a neural network diagram available (e.g., a simple drawing
+						of several connected neurons) – show it now.
+						Tell participants that Deep Learning does not require manual feature selection – the network decides on its own
+						what to learn.</p>
+
+
+					<p><strong>Gentle transition:</strong> Before we dive into the details of neural networks, it is worth
+						imagining it like this:
+						Deep Learning is like building a castle from many layers of blocks, and each layer is a network of neurons.
+						Neural networks are the tool – bricks and mortar.
+						Deep Learning is the entire art of building a complex structure from those bricks.<br><br>
+						Tell participants: "In a moment, we will see what these building blocks look like and how they learn to
+						work together."
+						This will naturally lead them into the next slide about neural networks.
+					</p>
+
+				</aside>
+			</section>
+
+			<section style="font-size: 0.9em;">
+				<h2>🧠 Neural networks – what are they?</h2>
+				<div class="fragment" style="text-align: center; font-size: 5em;">🧅</div>
+				<ul style="margin-top: 1em;">
+					<li class="fragment">Layers of neurons: input ➡️ hidden ➡️ output</li>
+					<li class="fragment">Each neuron = a small decision function</li>
+					<li class="fragment">Learning by strengthening or weakening connections</li>
+				</ul>
+
+				<aside class="notes">
+					<p><strong>Introduction:</strong> Start with the image of an onion – a neural network works layer by
+						layer, adding new information at each level.</p>
+
+					<p><strong>Explanation:</strong>
+						• <strong>Input layer</strong> – receives raw data (e.g., pixels of a photo).<br>
+						• <strong>Hidden layers</strong> – process data, creating increasingly complex
+						patterns (e.g., detecting edges, shapes).<br>
+						• <strong>Output layer</strong> – generates the final decision (e.g., "cat" or "dog").</p>
+
+					<p><strong>Storytelling:</strong> Imagine that you are teaching a child what a cat is. First,
+						you show them a tail – the child learns that the tail is important.
+						Then you show ears – another layer of knowledge. In the end, the child sees the whole cat and can
+						say: "That's a cat!".
+						In a neural network, each layer also adds its portion of knowledge, until a complete
+						understanding is formed.</p>
+
+					<p><strong>Analogously:</strong> Each neuron in the network is like a micro-decision: "Is that a tail? Are those
+						ears?"
+						And the entire network, through errors and corrections (so-called backpropagation learning), becomes
+						better and better.</p>
+
+					<p><strong>Technical example:</strong> Initially, the network may confuse a cat with a dog.
+						But after a few errors, it will learn to strengthen the appropriate signals and suppress the less relevant ones.
+						This works similarly to learning from mistakes in everyday life.</p>
+
+					<p><strong>Engagement:</strong> If you have a simple drawing of a neural network (e.g., layers with dots
+						and arrows) – now is a great moment to show it.
+						Or use the analogy of the telephone game – each neuron passes information further, not
+						knowing everything, but together they create something meaningful.</p>
+
+					<p><strong>Call to Action:</strong> Encourage participants to ask questions: "Does this remind you more
+						of the telephone game, or putting together a puzzle?"</p>
+				</aside>
+			</section>
+
+			<section>
+				<section>
+					<h2>📊 Example: Who will cancel their gym membership?</h2>
+					<p>We want to predict which gym members will cancel their subscription next month.</p>
+					<ul>
+						<li class="fragment">🎯 Goal: reduce the number of cancellations → react faster</li>
+						<li class="fragment">📁 Data: age, gender, number of visits, date of last workout, number of
+							workouts in 3 months</li>
+						<li class="fragment">🧾 Label: "cancelled / did not cancel" (binary classification)</li>
+					</ul>
+
+					<aside class="notes">
+						<p><strong>Introduction:</strong></p>
+						<p>
+							"Let's do an imagination exercise now – you are the person responsible for customers at
+							a gym chain. The manager asks you: 'Can we somehow predict who will soon cancel their
+							membership?'"
+						</p>
+						<p>
+							"And this is a great example of ML application in the real world: the model won't replace
+							anyone, but it can help make a decision – e.g., who to send a reminder to, invite to free
+							classes, or call."
+						</p>
+
+						<p><strong>🎯 Goal:</strong></p>
+						<p>
+							"What we want to achieve is not prediction for the sake of knowledge – but to do something with it.
+							It's about action: reduce churn, improve retention. For the manager, this is a very
+							real benefit."
+						</p>
+
+						<p><strong>📁 Data:</strong></p>
+						<p>
+							"What can we know about a customer? These are not secret data – everything that the gym's
+							CRM system typically collects: age, gender, when they last came, how many times they visited in recent
+							months. These are our features – input for the model."
+						</p>
+						<p>
+							"You can ask participants: 'What else could we add that would be helpful?' (e.g., time
+							of day, type of membership, mobile app activity)."
+						</p>
+
+						<p><strong>🧾 Label:</strong></p>
+						<p>
+							"And finally – we need a pattern that the model should recognize. That is: did a given customer
+							actually cancel or not. This is our label. Based on historical data,
+							we train the model so it can predict this for new cases."
+						</p>
+
+						<p><strong>Storytelling (optional):</strong></p>
+						<p>
+							"Imagine a customer – Anna, 32 years old, used to come 2-3 times a week, but hasn't been in
+							a month. The model doesn't know she went on sick leave or started cycling – but it sees
+							a pattern that looks like 'about to cancel'. If we invite her to free Pilates
+							classes – she might stay. This is the added value of ML."
+						</p>
+
+						<p><strong>Bridge to the next slide:</strong></p>
+						<p>
+							"That was the problem description – now let's see what the entire ML process looks like, step by step: from
+							data to deployment."
+						</p>
+					</aside>
+				</section>
+
+				<section>
+					<h2>🔄 What does the ML process look like?</h2>
+					<ol>
+						<li class="fragment">📥 We collect customer data from the system</li>
+						<li class="fragment">🧹 We clean the data – e.g., fill in gaps, remove duplicates</li>
+						<li class="fragment">🧠 We train the model – teach it to recognize patterns</li>
+						<li class="fragment">🧪 We check effectiveness on new data (validation)</li>
+						<li class="fragment">🚀 We use the model in practice – e.g., for retention campaigns</li>
+					</ol>
+
+					<p class="fragment">The model doesn't do everything for us. But it can help make a better decision.</p>
+
+					<aside class="notes">
+						<p><strong>Introduction:</strong></p>
+						<p>
+							"In the previous slide, we described a business problem – the gym and cancellations. Now I'll show
+							you what such a project looks like in practice. And no – it doesn't start with 'write a neural network
+							in PyTorch' 😉. First, you need to understand what the entire workflow looks like."
+						</p>
+
+						<p><strong>📥 Collecting data:</strong></p>
+						<p>
+							"Usually we have data in some system: CRM, Excel files, databases. E.g., data about gym
+							entries, memberships, visits. Often you need to collect them from several places – e.g., a separate system for
+							cards, a separate mobile app."
+						</p>
+						<p>
+							"Here it's worth asking participants: 'What data sources do you use most often in your
+							work?' – a few voices from the audience or chat will set the tone for the whole flow."
+						</p>
+
+						<p><strong>🧹 Cleaning data:</strong></p>
+						<p>
+							"This is the most boring step... and the most important. Missing data, strange values, date formats from
+							hell. Without this, the model won't work. Here you can use the metaphor: 'ML is like a kitchen – data are
+							ingredients. If you use rotten tomatoes, even Gordon Ramsay can't help you.'"
+						</p>
+
+						<p><strong>🧠 Training the model:</strong></p>
+						<p>
+							"Only now comes 'the part that data scientists love' – we choose a model,
+							feed it data, and check if it understands patterns. For our example: it learns what
+							a customer who will cancel looks like – and what one who stays looks like."
+						</p>
+
+						<p><strong>🧪 Checking effectiveness:</strong></p>
+						<p>
+							"We don't train and test on the same data – we set aside a portion of data that the model hasn't
+							seen before. And there we check if it makes mistakes. Whether it can predict churn for new
+							customers. Without this – success is an illusion."
+						</p>
+
+						<p><strong>🚀 Deployment:</strong></p>
+						<p>
+							"Model ready? Great. But now you need to integrate it with the application, CRM, whatever.
+							Or at least run it once a week and generate a list of 'at-risk customers'. ML doesn't
+							end with training – that's where it only starts to work."
+						</p>
+
+						<p><strong>Key takeaway:</strong></p>
+						<p>
+							"The ML process is not a sprint. It's a project – like any other. And often the most value lies not
+							in the code, but in the question: what do we actually want to predict and what will we do with it."
+						</p>
+
+						<p><strong>Optional engagement:</strong></p>
+						<p>
+							"Let's do a quick open question: which stage of this process is the hardest in your
+							projects? Data? Integration? Model? Let's see if we agree with theory 😉."
+						</p>
+					</aside>
+				</section>
+
+				<section>
+					<h2>❗ What can go wrong?</h2>
+					<ul>
+						<li class="fragment">🧂 Data is incomplete or contains errors</li>
+						<li class="fragment">📊 Historical data doesn't match new customers</li>
+						<li class="fragment">🎯 The model learns from spurious correlations (e.g., "whoever has no photo –
+							cancels")</li>
+						<li class="fragment">🔁 The system changes, but the model doesn't</li>
+					</ul>
+
+					<aside class="notes">
+						<p>This is a soft transition to the topic of data quality and errors in ML. It's worth mentioning here that even
+							a well-built model can fail if the data changes or is misinterpreted.
+						</p>
+						<p>It also leads into the "Beginner mistakes" slide – you can say: "In a moment, we'll see a list
+							of such classic mistakes."</p>
+					</aside>
+				</section>
+
+			</section>
+
+			<section style="font-size: 0.8em;">
+				<h2>🎮 TensorFlow Playground – learning neural networks live!</h2>
+
+				<p class="fragment">🌐 Link: <a href="https://playground.tensorflow.org/"
+						target="_blank">playground.tensorflow.org</a></p>
+
+				<p class="fragment" style="margin-top: 1em;">🧩 You can change:</p>
+				<ul>
+					<li class="fragment">➔ Number of layers and neurons</li>
+					<li class="fragment">➔ Type of activation function (ReLU, tanh...)</li>
+					<li class="fragment">➔ Input data (e.g., spiral, circle)</li>
+					<li class="fragment">➔ Learning parameters (learning rate, batch size)</li>
+				</ul>
+
+				<p class="fragment" style="margin-top: 1.5em; font-size: 0.85em; color: #777;">
+					🎯 Try: reduce the number of neurons – can the network still handle it?
+					🎯 Try: change the input data – which structure is easy to learn?
+				</p>
+
+				<aside class="notes">
+					<p><strong>Demo scenario:</strong></p>
+
+					<p>1. Open <a href="https://playground.tensorflow.org/"
+							target="_blank">playground.tensorflow.org</a> and show the screen to everyone.</p>
+
+					<p>2. First click "Reset" (at the top), so everything is clean.</p>
+
+					<p>3. Say:
+						"Here we have a very simple neural network. On the left side is the input data, on the right is the result – and in
+						the middle, the network tries to learn a pattern."</p>
+
+					<p>4. Show:
+						➔ Adding one layer and a few neurons<br>
+						➔ Clicking "Play" (start learning)<br>
+						➔ How the colors and errors change during learning.</p>
+
+					<p>5. Try changing the data to "spiral" (when selecting datasets) and show that then you need more
+						layers or more complex activation functions.</p>
+
+					<p>6. Task for participants (to consider at the end of the demo):
+						"What do you think will happen if we reduce the number of neurons or the learning rate? Which data
+						will be easier, and which harder to learn?"</p>
+
+					<p><strong>Important:</strong> Don't go too deep into parameters! Just show that the network "learns" – this is
+						a visual exercise, not a lecture on backpropagation.</p>
+
+					<p><strong>If they're interested:</strong> leave them the link and encourage their own experiments after
+						the training.</p>
+
+					<p><strong>How to improve a neural network?</strong></p>
+					<ul>
+						<li>➕ Add more <strong>neurons</strong> in layers – the network will be able to learn more
+							complex patterns (but beware of overfitting).</li>
+						<li>➕ Add more <strong>hidden layers</strong> – each layer allows the network to build more
+							abstract representations (e.g., from lines ➔ shapes ➔ whole objects).</li>
+						<li>🔄 Change the <strong>activation function</strong> – e.g., from ReLU to tanh – different functions distribute
+							the signal in the network differently.</li>
+						<li>📈 Increase the number of <strong>epochs</strong> – more passes through data means more
+							opportunities to learn.</li>
+						<li>📉 Decrease <strong>learning rate</strong> – too high causes the network to "jump" between
+							solutions, instead of smoothly approaching the error minimum.</li>
+					</ul>
+					<p><strong>Why does this work?</strong></p>
+					<ul>
+						<li>Each neuron performs a very simple operation (e.g., detects whether something is above or below
+							some threshold).</li>
+						<li>Hidden layers build increasingly complex patterns based on simple signals.
+						</li>
+						<li>More neurons = more possibilities for combining patterns.</li>
+						<li>More layers = ability to detect more abstract features (e.g., not just color, but
+							also shape, emotions in images, etc.).</li>
+						<li>Training gradually improves connections between neurons (just like we learn from mistakes).</li>
+					</ul>
+					<p><strong>Tip:</strong> Encourage participants to experiment: "Try first with a simple network and one
+						layer, then add another and see how accuracy changes."</p>
+
+					<b>Activation:</b><br>
+					ReLU – szybka, regresja<br>
+					Tanh – spirala, XOR<br>
+					Sigmoid – raczej nie<br><br>
+
+					<b>Regularization:</b><br>
+					None – full fit<br>
+					L1 – cuts features<br>
+					L2 – softens weights<br>
+					Rate = simplification strength<br><br>
+
+					<b>Problem type:</b><br>
+					Classification – categories (spiral)<br>
+					Regression – continuous numbers<br><br>
+
+					<b>Features:</b><br>
+					x₁, x₂ – zawsze<br>
+					x₁², x₂² – krzywe<br>
+					x₁·x₂ – interakcje<br>
+					sin(x) – ciekawostka
+
+					<br><b>Circle:</b>
+					- 2–3 hidden layers, 4–6 neurons
+					- Activation: tanh
+					- Learning rate: Low/Medium
+					- Loss: Cross-entropy
+					- Features: x1, x2
+
+					<br><b>Exclusive OR (XOR):</b>
+					- 2–3 hidden layers, 4–8 neurons
+					- Activation: tanh
+					- Learning rate: Low
+					- Loss: Cross-entropy
+					- Features: x1, x2
+
+					<br><b>Gaussian:</b>
+					- 1–2 hidden layers, 4–6 neurons
+					- Activation: tanh
+					- Learning rate: Medium
+					- Loss: Cross-entropy
+					- Features: x1, x2
+
+					<br><b>Spiral:</b>
+					- 3–4 hidden layers, 6–10 neurons
+					- Activation: tanh
+					- Learning rate: Low (0.01)
+					- Loss: Cross-entropy
+					- Features: x1, x2
+
+					<br><b>Simple Linearly Separable (e.g., Plane):</b>
+					- 1 hidden layer, 2–4 neurons
+					- Activation: ReLU
+					- Learning rate: Medium
+					- Loss: Cross-entropy or Mean Squared Error
+					- Features: x1, x2
+
+				</aside>
+			</section>
+
+
+			<section>
+				<section>
+					<h2>Generative AI</h2>
+					<div class="fragment" style="text-align: center; font-size: 4em;">🎨</div>
+					<ul>
+						<li class="fragment">Models that create new content: text, images, sound, code</li>
+						<li class="fragment">ChatGPT, Midjourney, GitHub Copilot</li>
+						<li class="fragment">Trained on massive datasets</li>
+					</ul>
+					<aside class="notes">
+						Generative AI is a breakthrough stage in the development of artificial intelligence. It is not just a machine
+						executing
+						commands, but a creative "collaborator" that can create something new.
+						<br><br>
+						🎨 Imagine a computer with a palette of paints that not only paints known images, but also invents
+						its own styles. This is generative AI — like an artist who was never limited by any
+						museum
+						or era.
+						<br><br>
+						Ask participants if they have ever used Midjourney, ChatGPT, or Copilot. If so, ask for
+						quick examples — e.g., the strangest thing they generated.
+						<br><br>
+						Show that generative AI works where creativity is required, but based on data patterns
+						— that's why sometimes its creations are surprising, sometimes strange, and sometimes simply brilliant.
+						<br><br>
+						❓ If you have time, show a brief demo (e.g., generating an image or code).
+					</aside>
+				</section>
+				<section data-auto-animate>
+					<h2>🎨 Creative question!</h2>
+					<p class="fragment" style="text-align: center; font-size: 1.2em;">Have you ever created
+						something using AI?</p>
+					<p class="fragment" style="text-align: center; margin-top: 1em;">👍 Yes, art &nbsp;&nbsp;&nbsp;
+						😮 Code &nbsp;&nbsp;&nbsp; 🎉 Not yet</p>
+				</section>
+				<section style="font-size: 0.7em;">
+					<h2>💬 Bonus: playing with models on Poe.com</h2>
+
+					<p class="fragment">🧠 Poe.com – a place where you can compare ChatGPT, Claude, Gemini, and other
+						models in
+						one place.</p>
+					<p class="fragment">🚀 Fast, no installation – just registration or Google/Apple login.</p>
+					<p class="fragment">Suggested prompts to try:</p>
+
+					<ul class="fragment">
+						<li>"Write a fairy tale about a programmer who saved the world with a single commit."</li>
+						<li>"Explain in 5 sentences what a neural network is, as if I were 10 years old."</li>
+						<li>"Create a quiz about tokenization: 3 questions for training participants."</li>
+						<li>"Give 3 differences between a foundation model and a fine-tuned model." (for comparing answers)
+						</li>
+					</ul>
+
+					<aside class="notes">
+						<p><strong>Storytelling introduction:</strong></p>
+						<p>Say: "Imagine you could have your own demo of ChatGPT, Claude, and others in one
+							browser, without setting up API keys. Poe.com is exactly that kind of place – quick
+							testing
+							of different models."</p>
+
+						<p><strong>How to lead:</strong></p>
+						<ul>
+							<li>🛠️ Show live what Poe.com looks like – e.g., click on ChatGPT-4, Claude 3, Gemini.</li>
+							<li>📜 Paste one of the ready prompts and see how model responses differ.</li>
+							<li>💬 Encourage: "Try it later at home or during the break – Poe is great at showing that
+								every
+								model has its own character."</li>
+						</ul>
+
+						<p><strong>Tip:</strong> If you have time – ask: "Would you like me to quickly show which model
+							writes the funniest fairy tales?" – and choose the best prompt for a quick comparison.</p>
+					</aside>
+				</section>
+
+			</section>
+
+			<section>
+				<style>
+					.timeline-dates {
+						display: flex;
+						justify-content: center;
+						gap: 1.5em;
+						margin-bottom: 1em;
+						font-size: 0.8em;
+					}
+
+					.timeline-dates span {
+						padding: 0.3em 0.6em;
+						border-radius: 5px;
+						background: #e0e0e0;
+						transition: background 0.3s, color 0.3s;
+					}
+
+					.timeline-dates .active {
+						background: #4caf50;
+						color: white;
+						font-weight: bold;
+					}
+				</style>
+
+				<section data-auto-animate>
+					<div class="timeline-dates">
+						<span class="active">1956</span>
+						<span>1980s</span>
+						<span>2012</span>
+						<span>2018</span>
+						<span>2022</span>
+					</div>
+
+					<h2>1956 – the concept of "AI" is born</h2>
+					<img src="https://engineering.stanford.edu/sites/default/files/styles/card_1192x596/public/images/news/john_mccarthy.jpeg.webp?h=3751da6c&itok=B8abNXFd"
+						alt="John McCarthy" style="max-width: 80%; height: auto;" />
+					<p class="fragment" style="opacity: 0.6; font-size: 0.8em">👉 Did they really believe in
+						thinking machines in 1956? (👍 / 👎)</p>
+					<aside class="notes">
+						Who is this handsome man? This is John McCarthy – the godfather of artificial intelligence.
+						In 1956, he gathered a few geniuses at Dartmouth and said: "Hey, what if we made a machine that
+						thinks?"
+						<br><br>
+						👉 Ask participants: "Do you think people in 1956 really believed in thinking machines?" (👍
+						= Yes, 👎 = No)
+						<br><br>
+						✅ Hint: most believed, but didn't know *how* – they were very optimistic.
+						<br><br>
+						Emphasize: back then, it was more of a philosophical vision than a technical one. Dreams were ahead of
+						capabilities.
+					</aside>
+				</section>
+
+				<section data-auto-animate>
+					<div class="timeline-dates">
+						<span>1956</span>
+						<span class="active">1980s</span>
+						<span>2012</span>
+						<span>2018</span>
+						<span>2022</span>
+					</div>
+
+					<h2>1980s – neural network explosion</h2>
+					<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Perceptron.png?width=200"
+						alt="Perceptron" />
+					<p class="fragment" style="opacity: 0.6; font-size: 0.8em; margin-top: 2em;">👉 Did 1980s technology
+						allow for real AI? (👍 / 👎)</p>
+					<aside class="notes">
+						Imagine: hairspray hairdos, cassette tapes... and neural networks!
+						Only then did people start seriously experimenting with multi-layer learning.
+						<br><br>
+						👉 Ask participants: "Do you think 1980s technology allowed for real AI?" (👍 =
+						Yes, 👎 = Not really)
+						<br><br>
+						✅ Hint: the technology was too weak – the ideas were good, but hardware and data were
+						insufficient.
+					</aside>
+				</section>
+
+				<section data-auto-animate>
+					<div class="timeline-dates">
+						<span>1956</span>
+						<span>1980s</span>
+						<span class="active">2012</span>
+						<span>2018</span>
+						<span>2022</span>
+					</div>
+
+					<h2>2012 – ImageNet + DL breakthrough</h2>
+					<img style="width: 60%; height: auto;"
+						src="https://www.researchgate.net/profile/Krishna-Kandarpa-2/publication/333424321/figure/fig1/AS:11431281213673965@1703118256662/Error-rates-on-the-ImageNet-Large-Scale-Visual-Recognition-Challenge-Accuracy.ppm"
+						alt="ImageNet accuracy over years" />
+					<p class="fragment" style="opacity: 0.6; font-size: 0.8em;">👉 Had you heard
+						about AlexNet and the 2012 breakthrough before? (👍 / 👎)</p>
+
+					<aside class="notes">
+						<p><strong>Intro:</strong> Now things get serious. Year 2012, an image recognition competition –
+							something like the AI Olympics.</p>
+
+						<p><strong>Storytelling:</strong> Imagine a competition where for years everyone drives
+							gas-powered cars... until suddenly an electric Ferrari pulls in and beats everyone by
+							a lap. That's how AlexNet entered ImageNet in 2012 – it changed the rules of the game.</p>
+
+						<p><strong>Facts about AlexNet:</strong><br>
+							• It was created by Alex Krizhevsky, Geoffrey Hinton, and Ilya Sutskever.<br>
+							• AlexNet is a deep neural network (8 layers) – for those times, it was a very bold
+							design.<br>
+							• GPUs (graphics cards) were used to train the model – this sped up network learning.<br>
+							• Convolutions (CNN), ReLU as activation function, and Dropout were used to avoid
+							overfitting.<br>
+							• They reduced the recognition error by 10 percentage points – it was a giant leap!</p>
+
+						<p><strong>Explanation for participants:</strong> AlexNet "learned" to look at photos like
+							a human: first edges, then shapes, and finally the whole object category.</p>
+
+						<p><strong>Engagement (in chat or reactions):</strong>
+							"Who remembers the year 2012? 🚗💨 Would anyone have expected back then that computers would recognize
+							images better than humans?"
+							(React 👍 or 👎)</p>
+
+						<p><strong>Fun fact:</strong> Why wasn't it enough to just add more layers?</p>
+
+						<p>In practice, it turned out that networks that are too deep start having problems: they don't learn better, and
+							even worse – they lose information during signal propagation. It's as if during a game of
+							telephone, the group started garbling words.</p>
+
+						<p>The solution was <strong>ResNets</strong> – networks with "shortcuts" (skip connections), which
+							allow bypassing some layers. Thanks to this, the signal and gradient can flow more easily
+							through a deep network, improving learning results.</p>
+
+						<p><strong>Comparison:</strong> It's like building a multi-story building, but with elevators added –
+							you don't have to go through every floor in sequence!</p>
+
+
+						<p><strong>Transition:</strong> After AlexNet, everything started to accelerate. AI stopped being
+							a toy for scientists – it became a serious tool in business and technology. Let's move on to
+							the next breakthrough!</p>
+					</aside>
+				</section>
+
+				<section data-auto-animate>
+					<div class="timeline-dates">
+						<span>1956</span>
+						<span>1980s</span>
+						<span>2012</span>
+						<span class="active">2018</span>
+						<span>2022</span>
+					</div>
+
+					<h2>2018 – Transformer architecture</h2>
+					<img style="max-width: 60%; height: auto;"
+						src="https://www.mygreatlearning.com/blog/wp-content/uploads/2025/04/transformer-architecture.jpg"
+						alt="Transformer architecture" />
+					<p class="fragment" style="opacity: 0.6; font-size: 0.8em;">👉 Had you heard about
+						Transformers before this training? (👍 / 👎)</p>
+
+					<aside class="notes">
+						Transformers are the biggest breakthrough in natural language processing. Attention is all you
+						need.
+						<br><br>
+						👉 Ask participants: "Had you heard about Transformers before this training?" (👍 = Yes, 👎 =
+						No)
+						<br><br>
+						✅ Hint: Transformers enabled enormous acceleration and quality improvement of language
+						models.
+						Without them, there would be no ChatGPT or machine translations at this level.
+
+						<p><strong>Digression about Transformers:</strong> In classical deep learning, data flows
+							layer by layer. But Transformer introduced a revolution – here every data element looks at every
+							other element simultaneously ("attention").</p>
+
+						<p><strong>To tell participants:</strong> Imagine a classroom of children – instead of listening
+							only to the teacher, each child also observes what others are doing. Thanks to this, the whole class
+							grasps context faster and understands what's happening. This is roughly the idea of attention in
+							Transformers.</p>
+
+						<p><strong>In case of questions:</strong> If someone asks about the details of how Transformers work:
+							- Three key concepts: key, value, and query.
+							- Attention is a mechanism for calculating "how much attention should I pay to each data
+							element".
+							- Thanks to this, the model understands not only order (as in RNN), but also relationships between
+							distant fragments.</p>
+
+						<p><strong>Simple analogy:</strong> In traditional reading, you read sentence by sentence. In
+							a Transformer, you read the whole page at once and immediately grasp the meaning.</p>
+
+					</aside>
+				</section>
+
+				<section data-auto-animate>
+					<div class="timeline-dates">
+						<span>1956</span>
+						<span>1980s</span>
+						<span>2012</span>
+						<span>2018</span>
+						<span class="active">2022</span>
+					</div>
+
+					<h2>2022 – ChatGPT and the generative AI boom</h2>
+					<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/ChatGPT_logo.svg/120px-ChatGPT_logo.svg.png"
+						alt="ChatGPT logo" width="120" />
+
+					<p class="fragment" style="opacity: 0.6; font-size: 0.8em; margin-top: 2em;">👉 Who already used
+						ChatGPT before this training? (👍 / 👎)</p>
+
+					<aside class="notes">
+						Finally – ChatGPT. The model that went mainstream faster than new iPhones.
+						Suddenly everyone – from students to lawyers – is talking to AI.
+						For some it writes essays, for others code. And there are those who ask whether it's worth dropping everything and
+						moving to the mountains.
+						Ask participants about their first contact with ChatGPT – it might be funny, might be inspiring.
+						This is a great starting point for the rest of the day.
+					</aside>
+				</section>
+				<section>
+					<h2>Why does AI work only now?</h2>
+					<ul>
+						<li class="fragment">Massive datasets</li>
+						<li class="fragment">Availability of GPU / cloud</li>
+						<li class="fragment">Open-source (TensorFlow, PyTorch)</li>
+						<li class="fragment">Big Tech investments: Google, OpenAI, Meta</li>
+					</ul>
+					<aside class="notes">
+						AI is like a recipe idea from years ago – everyone knew it was worth it, but there were no ingredients.
+						Now we have data like spaghetti, GPUs like pressure cookers, and open-source like a free recipe
+						online.
+						Let's cook!
+						<br><br>
+						Explain that technology caught up with ambitions – now it's real and scalable.
+					</aside>
+				</section>
+			</section>
+			<section style="font-size: 0.65em;">
+				<h2>🗺️ AI Map – where does it all fit?</h2>
+				<div style="display: flex; flex-wrap: wrap; gap: 2em; justify-content: center;">
+
+					<div style="flex: 1; min-width: 250px;">
+						<h3>🎯 Applications</h3>
+						<ul>
+							<li>Email classification (SPAM / NOT-SPAM)</li>
+							<li>Image recognition (e.g., X-rays)</li>
+							<li>Text generation (LLM)</li>
+							<li>Recommendations (movies, products)</li>
+							<li>Prediction (employee churn, equipment failures)</li>
+						</ul>
+					</div>
+
+					<div style="flex: 1; min-width: 250px;">
+						<h3>🧠 Model types</h3>
+						<ul>
+							<li>Classification models (trees, regression)</li>
+							<li>Neural networks (MLP, CNN, RNN)</li>
+							<li>LLM (ChatGPT, Claude, Gemini...)</li>
+							<li>Clustering models (K-means, DBSCAN)</li>
+							<li>Agent-based (Reinforcement Learning)</li>
+						</ul>
+					</div>
+
+					<div style="flex: 1; min-width: 250px;">
+						<h3>⚙️ Tools</h3>
+						<ul>
+							<li>Python, scikit-learn, pandas</li>
+							<li>TensorFlow, PyTorch</li>
+							<li>HuggingFace, LangChain</li>
+							<li>OpenAI API, Claude, Gemini</li>
+							<li>Excel + Copilot, Power BI + AI</li>
+						</ul>
+					</div>
+
+				</div>
+
+				<p class="fragment" style="margin-top: 1em; text-align: center;">👉 You don't need to know everything – but
+					it's worth knowing what's possible</p>
+
+				<aside class="notes">
+					<p><strong>Intro:</strong><br>
+						Say: "Before we move on to AI versus humans, let's look at the map of this land – what
+						lies behind the concept of 'artificial intelligence' and what it's all about."</p>
+
+					<p><strong>Storytelling:</strong><br>
+						Imagine that AI is a city. There are districts of image specialists (recognizing X-ray photos),
+						there are poets (LLM), there are logistics experts (failure prediction), and there are customer advisors
+						(recommendations). And each of them has their own tools, their own algorithms, their own languages.<br><br>
+						But... they all live together in the same city. And sometimes they get along!</p>
+
+					<p><strong>Transition to action:</strong><br>
+						Ask: "Which district are you most curious about? Or – where do you see something that
+						could help you in your daily work?"<br>
+						Encourage them to type in the chat or share aloud – this can spark an interesting discussion.
+					</p>
+
+					<p><strong>Key takeaway:</strong><br>
+						"You don't need to know every street name. It's enough to know which intersection leads to your
+						project."</p>
+					<p><strong>Cheat sheet – model types (in case of questions):</strong></p>
+					<ul>
+						<li><strong>Classification models:</strong> decide which category something belongs to (e.g., an email is
+							SPAM or NOT-SPAM). Examples: decision trees, logistic regression.</li>
+						<li><strong>Neural networks:</strong> inspired by the brain – they learn from data, processing it
+							in layers. Types:
+							<ul>
+								<li><em>MLP (Multilayer Perceptron):</em> the simplest networks – for classification, regression.
+								</li>
+								<li><em>CNN (Convolutional Neural Network):</em> for images, e.g., recognizing
+									X-rays.</li>
+								<li><em>RNN (Recurrent Neural Network):</em> for sequences – text, time series data.</li>
+							</ul>
+						</li>
+						<li><strong>LLM (Large Language Models):</strong> models trained on massive text corpora.
+							They can answer questions, write texts, code. Examples: ChatGPT, Claude, Gemini.</li>
+						<li><strong>Clustering models:</strong> they have no labels – they group data on their own. Example:
+							K-means – groups customers by behavior.</li>
+						<li><strong>Agent-based / Reinforcement Learning:</strong> they learn by acting in an environment
+							(like playing chess). Action → reward → strategy improvement.</li>
+					</ul>
+
+				</aside>
+			</section>
+
+			<section>
+				<h2>AI vs humans</h2>
+				<table>
+					<tr>
+						<th>Feature</th>
+						<th>Human</th>
+						<th>AI</th>
+					</tr>
+					<tr>
+						<td>Thinking</td>
+						<td>Understands context</td>
+						<td>Predicts tokens</td>
+					</tr>
+					<tr>
+						<td>Learning</td>
+						<td>Little data</td>
+						<td>Lots of data</td>
+					</tr>
+					<tr>
+						<td>Intuition</td>
+						<td>Yes</td>
+						<td>No</td>
+					</tr>
+					<tr>
+						<td>Explainability</td>
+						<td>Yes</td>
+						<td>It varies</td>
+					</tr>
+				</table>
+				<aside class="notes">
+					AI doesn't sleep, doesn't drink coffee, but also doesn't know that irony is not a new JavaScript function. Humans
+					understand context, AI predicts tokens. That's why they work best together – like a well-matched
+					duo.</br>
+
+					Do a quiz: what does AI do well, and what still requires humans? Let them guess in the chat.
+				</aside>
+			</section>
+
+			<section>
+				<h2>🍽️ Lunch break – 30 minutes</h2>
+				<p class="fragment">We're back at 14:00</p>
+				<aside class="notes">
+					Lunch break: 45 minutes – ensure a variety of dishes and time for networking.
+				</aside>
+			</section>
+
+			<section>
+				<h2>Exercise</h2>
+				<p><strong>👉 Write in the chat / share</strong></p>
+				<ul>
+					<li class="fragment">Where did you recently notice AI in everyday life or work?</li>
+					<li class="fragment">Have you used ChatGPT / Midjourney / Copilot? How?</li>
+				</ul>
+				<p class="fragment">➡️ 2 minutes + discussion</p>
+				<aside class="notes">
+					Write down participants' answers, ask for details. Smoothly transition to the next slide.
+				</aside>
+			</section>
+
+			<section>
+				<h2>🧐 Discussion: Where should AI not decide?</h2>
+				<p class="fragment">Are there areas where decisions should <strong>always</strong> belong to humans?
+				</p>
+				<ul>
+					<li class="fragment">Medicine (diagnoses, treatment)</li>
+					<li class="fragment">Law and judiciary</li>
+					<li class="fragment">Public safety</li>
+					<li class="fragment">Education and upbringing</li>
+				</ul>
+				<p class="fragment" style="margin-top: 1em;">👉 Share your opinion!</p>
+				<aside class="notes">
+					<p>Introduction:</p>
+					<ul>
+						<li>Start with a question to the group: "Can you imagine a situation where AI makes a decision
+							instead of a human? Where would that be unacceptable?"</li>
+						<li>Encourage reflection: "Sometimes it's not about whether AI can – but whether it should."</li>
+					</ul>
+
+					<p>Elaboration:</p>
+					<ul>
+						<li>Give an example: "In 2018, Amazon had to withdraw a recruitment algorithm because it unknowingly
+							discriminated against women. The model learned from historical data where the majority
+							of those hired were men."</li>
+						<li>Explain: "Sometimes AI only amplifies our biases instead of being objective."</li>
+					</ul>
+
+					<p>Discussion moderation:</p>
+					<ul>
+						<li>List the most interesting participant responses in the chat or verbally.</li>
+						<li>Ask deeper questions: "Why in this particular area?" "What could be the consequences
+							of incorrect AI decisions?"</li>
+					</ul>
+
+					<p>Closing:</p>
+					<ul>
+						<li>Summarize that AI should be a support, not the final decision-maker in critical areas.
+						</li>
+					</ul>
+				</aside>
+			</section>
+
+
+			<!-- #endregion -->
+
+			<section>
+				<h2>☕ Coffee break – 15 minutes</h2>
+				<p class="fragment">Time for coffee!<br> We're back at ...</p>
+				<aside class="notes">
+					Coffee break: 15 minutes – check if there is fresh coffee and pastries.
+				</aside>
+			</section>
+
+			<!-- #region Temat - Proces uczenia maszynowego -->
+
+			<section>
+				<h1>Machine Learning Process</h1>
+				<p>From idea to model in practice</p>
+				<aside class="notes">
+					We will present the ML process step by step – from a business problem to a working model. We keep it relaxed,
+					but show concrete results.
+				</aside>
+			</section>
+
+			<section>
+				<section>
+					<h2>What does <em>"ML process"</em> mean?</h2>
+
+					<p style="font-size: 1.2em;" class="fragment fade-in-then-semi-out">
+						It's not just an algorithm – it's a <strong>learning cycle</strong> that includes many stages:
+					</p>
+
+					<div
+						style="display: flex; justify-content: center; gap: 1em; align-items: center; flex-wrap: wrap; font-size: 1.1em;">
+
+						<div class="fragment fade-in" style="text-align: center;">
+							<span style="font-size: 2em;">📥</span><br />
+							<small>Input data</small>
+						</div>
+
+						<div class="fragment fade-in" style="font-size: 2em;">→</div>
+
+						<div class="fragment fade-in" style="text-align: center;">
+							<span style="font-size: 2em;">⚙️</span><br />
+							<small>Model training</small>
+						</div>
+
+						<div class="fragment fade-in" style="font-size: 2em;">→</div>
+
+						<div class="fragment fade-in" style="text-align: center;">
+							<span style="font-size: 2em;">📊</span><br />
+							<small>Effectiveness evaluation</small>
+						</div>
+
+						<div class="fragment fade-in" style="font-size: 2em;">→</div>
+
+						<div class="fragment fade-in" style="text-align: center;">
+							<span style="font-size: 2em;">🚀</span><br />
+							<small>Model deployment</small>
+						</div>
+
+					</div>
+
+					<aside class="notes">
+						ML is not a single piece of code, but a process – like building an application: first you understand the problem,
+						then
+						you look for data, only then you create and deploy the solution.
+						Compare it to cooking – first the recipe, then ingredients, then cooking and tasting 😉
+					</aside>
+				</section>
+
+				<section>
+					<h2>👨‍🍳 How does AI learn? (culinary version)</h2>
+					<ul>
+						<li class="fragment">Data = ingredients</li>
+						<li class="fragment">Model = chef with a recipe</li>
+						<li class="fragment">Cost function = does the dish taste good?</li>
+						<li class="fragment">Optimization = I try differently until it gets better</li>
+					</ul>
+					<p class="fragment" style="margin-top: 1em;">📌 AI doesn't learn facts. It learns patterns from the data
+						it has seen.</p>
+				</section>
+
+			</section>
+
+			<section>
+				<h2>1. Defining the goal – business example</h2>
+				<p>We want to automatically tag IT tickets</p>
+				<aside class="notes">
+					Imagine IT support in a large company that receives 1000 tickets per month. Someone has to
+					manually tag them as 'bug', 'question', 'environment change', etc. It takes time. What if an ML model
+					did it for us – in just a few seconds? </br>
+					This is our goal: automating ticket tagging. But not only – it also saves time and
+					improves work organization. Thanks to this, the team can focus on what really matters –
+					solving problems.
+					</br>
+					Ask participants if they have encountered a similar scenario.
+				</aside>
+			</section>
+
+			<section>
+
+				<section>
+					<h2>2. Data – where to get it and what to do with it?</h2>
+					<ul>
+						<li class="fragment">Data can be dirty, incomplete, inconsistent</li>
+						<li class="fragment">Cleaning, filling in, standardization</li>
+						<li class="fragment">Encoding text / numbers / categories</li>
+					</ul>
+					<aside class="notes">
+						Data is not an Excel file that someone gives you ready-made. It's often a mess: handwritten emails, incomplete
+						forms, errors in names.
+						Before ML can do anything, we have to iron all this out – this is often 70-80% of all the work.
+						</br>
+						💥 Real-life example:
+						A team was working on a model to classify service tickets at a logistics company.
+						The model was supposed to detect equipment failures based on tickets described by technicians.
+						</br>
+						Problem?
+						Data came from three sources:
+						- web forms (semi-structured),
+						- email tickets (chaotic, lots of abbreviations),
+						- notes from call center conversations (pasted without correction).
+						</br>
+						Technicians entered various forms: "HP printer L2", "HP prntr lvl2", "Prntr HP II", "hp printer",
+						"HP
+						L-2".
+						For a human – it's obvious. For a model – completely different data.
+						</br>
+						Result?
+						- The model had 85% accuracy – but not on real data.
+						- In production, it dropped to 50% hits, because it hadn't seen those combinations in training data.
+						- Only after standardizing names (e.g., through a device name map) did they reach a stable
+						90%.
+						</br>
+						📌 Conclusion:
+						"Garbage in → garbage out" – first the data must be clean so the model has a chance to be smart.
+						</br>
+						👉 Question for participants:
+						When was the last time the data you worked with was really clean? What challenges do you remember?
+					</aside>
+				</section>
+
+				<section>
+					<h2>🧹 Is data ever clean?</h2>
+					<p class="fragment">🧠 Question for you:</p>
+					<ul>
+						<li class="fragment">Have you ever worked with "dirty" data?</li>
+						<li class="fragment">Where did it come from? What was the biggest challenge?</li>
+					</ul>
+					<p class="fragment">📩 Share one memory</p>
+					<aside class="notes">
+						Emphasize that working with data in reality is no fairy tale – even the best companies have this problem.
+						This exchange shows that AI is not just about models – it's also a lot of "invisible" work.
+					</aside>
+				</section>
+
+
+				<section style="font-size: 0.5em;">
+					<h2>"Talking data" – How to organize real-life data?</h2>
+
+					<p><strong>👉 Situation:</strong> You work in the IT department of a large company. Every day, hundreds of
+						tickets come in from various sources:</p>
+					<ul>
+						<li>📧 Emails (long, freely written)</li>
+						<li>💬 Customer chat (short, chaotic)</li>
+						<li>📝 Forms (partially organized)</li>
+					</ul>
+
+					<p class="fragment">Your task is to organize this data so it can be used to train
+						an AI model that
+						automatically assigns a ticket category (e.g., 'technical problem', 'complaint',
+						'question').</p>
+
+					<p class="fragment"><strong>🧠 How will you approach this?</strong></p>
+
+					<div class="fragment"
+						style="border: 1px solid #ccc; padding: 10px; margin-top: 15px; background-color: #3a3a3a;">
+						<h3>📝 Step by step:</h3>
+						<ul>
+							<li><strong>1. Identify data sources:</strong> do all tickets have a similar
+								structure?</li>
+							<li><strong>2. Identify problems:</strong> do people write without errors?</li>
+							<li><strong>3. Clean the data:</strong> what to do with duplicates, abbreviations, synonyms?</li>
+							<li><strong>4. Prepare data for the model:</strong> how to make data "understandable" for
+								ML?</li>
+						</ul>
+					</div>
+
+					<p class="fragment"><strong>➡️ 10 minutes to think + 5 minutes of live / chat discussion</strong>
+					<p class="fragment"><strong>~14:35 we're back with answers</strong>
+					</p>
+
+					<aside class="notes">
+						<p><strong>Exercise introduction:</strong></p>
+						<p>This exercise aims to allow participants to think through how to organize data that
+							can be used to train an ML model. You can start by reminding participants that
+							data from different sources (e.g., emails, online forms, chat) can be
+							inconsistent and require cleaning. Organizing this data is crucial so it can
+							be used in the model training process.</p>
+
+						<p><strong>Help for less advanced participants:</strong></p>
+						<p>Not all participants need to be data experts. Encourage the use of
+							simple tools such as Excel, Google Sheets, or Python with the pandas library. If
+							someone is not familiar with programming, it is enough to suggest basic data
+							cleaning methods such as name standardization or duplicate removal.</p>
+
+						<p><strong>Exercise rules:</strong></p>
+						<p>The exercise is not about complex data analysis, but about thinking through how to simply
+							prepare data for the ML process. Show how step by step you can organize data,
+							starting from the simplest actions such as removing duplicates or unifying
+							formats. Encourage the use of tools they are familiar with or easily accessible, which can
+							make data easier to analyze.</p>
+
+						<p><strong>Interaction with participants:</strong></p>
+						<p>Instead of dividing the group into smaller teams, let participants share their
+							thoughts in the chat. This way, each of them can actively participate in
+							the discussion and receive support from others, and you can track responses in real time.
+							Encourage asking questions and sharing difficulties they encounter while
+							solving the task.</p>
+
+						<p><strong>Hints for participants:</strong></p>
+						<p>Remind participants that they don't need to be data cleaning experts to solve this
+							exercise. The goal is rather to understand how to approach data that comes from
+							different sources, and how simple cleaning techniques can make it ready for use in
+							ML. Example hints: <strong>name standardization</strong>, <strong>duplicate
+								removal</strong>, <strong>fixing typographical errors</strong>, and <strong>using
+								available tools</strong> like Excel, Google Sheets, or Python with pandas.</p>
+					</aside>
+				</section>
+
+
+
+				<section style="font-size: 0.55em;">
+					<h2>✅ Example solution – How to organize data?</h2>
+					<p>Here is what an example data preparation plan could look like:</p>
+
+					<div style="border: 1px solid #ccc; padding: 10px; margin-top: 15px; background-color: #3a3a3a;">
+						<h3>📦 Stages:</h3>
+						<ul>
+							<li class="fragment"><strong>1. Data sources:</strong> Email (text/HTML – sometimes split
+								into headers and
+								body), chat (short messages, often incomplete sentences), forms (usually better
+								structure, but possible errors in fields).</li>
+							<li class="fragment"><strong>2. Problems:</strong> Different ways of describing the same
+								things ("printer not
+								working" vs "printer failure"), typos ("compliant", "pirntrer"), mixing languages
+								(e.g., local language + EN).</li>
+							<li class="fragment"><strong>3. Data cleaning:</strong> Synonym mapping (creating
+								a dictionary of
+								substitutions), entry standardization (e.g., "printer" → "HP printer"), removing
+								duplicates, fixing obvious typos or automatic suggestions.</li>
+							<li class="fragment"><strong>4. Preparation for ML:</strong> Creating ticket categories
+								("technical
+								problem", "question", "complaint"), converting text to numbers (tokenization, TF-IDF,
+								embeddings) — so that the model can learn from numerical data, not directly from
+								text.</li>
+						</ul>
+					</div>
+
+					<p class="fragment"><strong>🎯 Goal:</strong> Data must be consistent, understandable for the model, and possible
+						to reproduce in the future (reproducibility!).</p>
+
+					<aside class="notes">
+						<p><strong>Introduction:</strong></p>
+						<p>On this slide, we show participants one of the possible paths for preparing data for
+							machine learning. Note that this is not the only option – every real dataset requires
+							an individual approach.</p>
+
+						<p><strong>Discussion of points:</strong></p>
+						<p><strong>Data sources:</strong> Different data formats are a common problem. Remember that even
+							forms can have "other" fields or user comments that introduce chaos.
+						</p>
+						<p><strong>Problems:</strong> Ask participants if they have encountered situations in their work
+							where they had to merge data from different sources or deal with language errors. Emphasize
+							that AI "sees" differences where humans understand context without a problem.</p>
+						<p><strong>Data cleaning:</strong> This is usually the most time-consuming stage in ML (even
+							70-80% of the project). Using simple tools like substitution maps or simple ordering
+							rules can greatly improve the quality of the final model.</p>
+						<p><strong>Preparation for ML:</strong> We need to convert text data into numbers – because models
+							work on numerical matrices. You can briefly mention basic techniques like
+							tokenization (converting words to indices) or TF-IDF (weighting word importance in a collection).
+						</p>
+
+						<p><strong>Conclusions:</strong></p>
+						<p>The most important message: well-prepared data is the foundation of success in ML. The model will not
+							fix errors that are already in the data.</p>
+
+						<p><strong>Suggested questions for the group:</strong></p>
+						<ul>
+							<li>"Which of these steps seem most time-consuming to you?" - data cleaning /
+								standardization, identifying problems like gaps, differences in data</li>
+							<li>"Have you encountered similar challenges in your work, even if you haven't
+								worked with ML?"</li>
+							<li>"What tools or approaches have you used to organize 'dirty' data?"</li>
+						</ul>
+					</aside>
+				</section>
+
+			</section>
+			<section>
+				<h2>3. Model training</h2>
+				<ul>
+					<li class="fragment">We train on labeled data (e.g., 'bug' vs 'feature')</li>
+					<li class="fragment">Model selection (e.g., regression, decision trees)</li>
+					<li class="fragment">We split data into training/test sets</li>
+				</ul>
+				<aside class="notes">
+					This is the moment when we train the model on our data.
+					A bit like a coach with an athlete – we show good and bad examples, the model practices and over time makes
+					fewer mistakes.
+					</br>
+					⚽ But there's no stadium here – there are matrices and charts.
+					In ML, "training" means passing input data with answers (labels) – e.g., a ticket description
+					+ the tag "bug".
+					The model analyzes these pairs, tries to predict the tag, compares with the correct one – and improves.
+					</br>
+					🎓 Good analogy: the model is a student preparing for a test with flashcards.
+					It studies 100 flashcards, then we test it with others – ones it hasn't seen.
+					If it knows general principles, it will manage. If it only memorized answers – it will fail.
+					</br>
+					🧪 This is where `train_test_split` comes in – splitting data into training and test portions.
+					Thanks to this, we don't test the model on what it learned "by heart", but on something it sees for
+					the first time.
+					</br>
+					📌 Practical comment:
+					It happens that a model has 98% accuracy... but on training data.
+					Then a test on unseen data exposes overfitting. It's worth showing this as a real-life trap.
+					</br>
+					❓ Engaging question:
+					What do you associate with a "good student"? What's the difference between "understanding the topic" and "cramming
+					for the exam"?
+					(you can invoke the metaphor: ML as a student studying for an exam – does it understand, or did it just memorize
+					answers from practice tests?)
+				</aside>
+			</section>
+
+			<section>
+				<section>
+					<h2>😼 Confusion Matrix – how to understand it?</h2>
+					<p>Let's say we're building an AI model that detects 🐱 cats on surveillance cameras.</p>
+
+					<table style="margin-top: 1em; font-size: 0.5em;">
+						<thead>
+							<tr>
+								<th></th>
+								<th colspan="2">🔍 Model says</th>
+							</tr>
+							<tr>
+								<th>🎯 Reality</th>
+								<th>It's a cat</th>
+								<th>It's not a cat</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>It really was a cat</td>
+								<td style="color: green;"><strong>✔️ True Positive</strong><br>model detected the cat</td>
+								<td style="color: red;"><strong>❌ False Negative</strong><br>model missed the cat</td>
+							</tr>
+							<tr>
+								<td>It was not a cat</td>
+								<td style="color: orange;"><strong>❌ False Positive</strong><br>model confused a dog with
+									a cat</td>
+								<td style="color: green;"><strong>✔️ True Negative</strong><br>model correctly
+									ignored</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<p class="fragment">🔁 These four numbers are the entire basis of model quality analysis</p>
+
+					<aside class="notes">
+						<p><strong>Storytelling:</strong><br>
+							Imagine we are volunteers at an animal shelter. At night, 30 cats roam the city
+							– we have AI that should recognize them from cameras. Our goal is to catch as many cats as possible,
+							but not run out of the house every time it's just a dog or a fox.<br><br>
+							Tell with humor:
+						<ul>
+							<li><strong>TP:</strong> Camera shouts "CAT!" – and there actually is a cat. Success. 🐾</li>
+							<li><strong>FN:</strong> A cat walked by, but AI said nothing. Cat lost. 😿</li>
+							<li><strong>FP:</strong> AI shouts "CAT!", but it's... a bush, a dog, or a bag. We ran for
+								nothing. 🥴</li>
+							<li><strong>TN:</strong> Nothing was there and AI said nothing either – good!</li>
+						</ul>
+						</p>
+
+						<p><strong>Key takeaway:</strong><br>
+							The confusion matrix is not a "mathematical monster", but a diary of successes and failures
+							of our AI.<br>
+							These 4 values are enough to calculate precision, recall, F1, and everything else.</p>
+
+						<p><strong>Bonus engaging question:</strong><br>
+							"Would you prefer AI to never miss cats, but sometimes be wrong? Or the opposite – let it
+							never be wrong, but it might miss something?"<br>
+							➜ This nicely transitions to metrics like recall vs precision.</p>
+					</aside>
+				</section>
+
+				<section style="font-size: 0.9em;">
+					<h2>4. Evaluation and tuning</h2>
+					<div style="display: flex; gap: 3em; flex-wrap: wrap;">
+						<div style="flex: 1; min-width: 300px;">
+							<ul>
+								<li class="fragment">Metrics: accuracy, precision, recall, F1</li>
+								<li class="fragment">Error analysis (confusion matrix)</li>
+								<li class="fragment">Hyperparameter tuning</li>
+							</ul>
+						</div>
+
+						<div class="fragment" style="flex: 1; min-width: 300px;">
+							<p><strong>Confusion matrix (example)</strong></p>
+							<table style="border-collapse: collapse;">
+								<thead>
+									<tr>
+										<th></th>
+										<th style="padding: 0.4em; border: 1px solid #ccc;">Pred: Bug</th>
+										<th style="padding: 0.4em; border: 1px solid #ccc;">Pred: Feature</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td style="padding-right: 0.5em;">Actual: Bug</td>
+										<td style="padding: 0.4em; border: 1px solid #ccc; background-color: #c8e6c9;">
+											96
+										</td>
+										<td style="padding: 0.4em; border: 1px solid #ccc;">4</td>
+									</tr>
+									<tr>
+										<td>Actual: Feature</td>
+										<td style="padding: 0.4em; border: 1px solid #ccc;">18</td>
+										<td style="padding: 0.4em; border: 1px solid #ccc; background-color: #c8e6c9;">
+											22
+										</td>
+									</tr>
+								</tbody>
+							</table>
+							<p style="font-size: 0.75em; color: #666;">🟩 = hits, numbers off the diagonal = model
+								errors
+							</p>
+						</div>
+					</div>
+					<aside class="notes">
+						<p>📊 Time to check how our student is doing – but not on a quiz they already know, but on
+							new
+							data.</p>
+
+						<p>🧪 That's why we split data into <strong>training</strong> and <strong>test</strong> sets.
+							We test
+							whether the model
+							can generalize – not just memorize.</p>
+
+						<p>🎯 Metrics – briefly and concretely:</p>
+						<ul>
+							<li><strong>Accuracy</strong> – all hits / all cases</li>
+							<li><strong>Precision</strong> – of those marked as X, how many were actually X</li>
+							<li><strong>Recall</strong> – of the actual X, how many were detected</li>
+							<li><strong>F1-score</strong> – balance of precision and recall (important with imbalanced classes)
+							</li>
+						</ul>
+
+						<p>📈 The shown table is a confusion matrix. Numbers on the diagonal are correct classifications – off
+							the diagonal are errors.</p>
+
+						<p>🧠 Hyperparameter tuning – it's like setting the oven. <br>
+							If we set the temperature too high, something burns (overfitting). Too low – it won't bake at
+							all (underfitting). <br>
+							Parameters depend on the model, but typical ones are:</p>
+						<ul>
+							<li><code>max_depth</code> – how deep the tree can be</li>
+							<li><code>alpha / lambda</code> – regularization in regression</li>
+							<li><code>C</code> in SVM – balance between errors and margin</li>
+							<li><code>learning_rate</code> – how fast the model learns</li>
+						</ul>
+
+						<p>📦 Tool: <strong>GridSearchCV</strong> or <strong>RandomizedSearchCV</strong> – they test
+							different combinations automatically.</p>
+
+						<p>❓ Question for participants: <br> Has anyone had a model that had great results... but
+							only on
+							paper?</p>
+					</aside>
+
+				</section>
+
+			</section>
+
+			<section>
+				<h2>5. Deployment and monitoring</h2>
+				<ul>
+					<li class="fragment">Model as API / microservice</li>
+					<li class="fragment">Data and model versioning</li>
+					<li class="fragment">Monitoring prediction quality</li>
+				</ul>
+				<aside class="notes">
+					<p>A model is not a `.pkl` file dumped on a disk and forgotten. It's part of a system – it must work in
+						a production
+						environment, handle real cases, be monitored, and respond to changes.</p>
+					<p>🔧 Imagine that the model is a new employee at a company. It went through onboarding great (i.e.,
+						training on data), but if nobody updates it, it stops understanding what's happening. The company
+						changed processes, forms – but the model still lives in the past.</p>
+					<p>🤖 Example: a chatbot that recommended an old order form – even though it no longer existed. Customers
+						were frustrated, the company was losing trust, and the technical team found out... by accident.
+					</p>
+					<p>✅ What can we do?</p>
+					<ul>
+						<li>Monitor prediction quality (whether answers still hit the mark)</li>
+						<li>Collect feedback and retrain the model</li>
+						<li>Automate quality tests (e.g., whether it still correctly classifies top cases)</li>
+					</ul>
+					<p>🚗 It's like with a car: if it works, it doesn't mean you don't need to check tire pressure.
+						The model
+						also needs a "checkup".</p>
+					<p>➡️ End with a question to the group: "Has anyone had a situation at work where a model or rules
+						'got outdated' and you only noticed it after a failure?"</p>
+				</aside>
+			</section>
+
+			<section>
+
+				<section>
+					<h2>Exercise: define your own ML project</h2>
+					<p>Write briefly in the chat:</p>
+					<ul>
+						<li>Problem: what should AI solve?</li>
+						<li>Data: where do you get it?</li>
+						<li>Goal: what should it predict?</li>
+					</ul>
+					<aside class="notes">
+						Ask for 2-3 live examples. Work through them together as a mini ML model design session.
+						Great
+						opportunity for engagement.
+					</aside>
+				</section>
+
+				<section style="font-size: 0.8em;">
+					<h2>✅ ML project example – Unconventional application</h2>
+					<p><strong>🎯 Goal:</strong> Help the HR team predict employee turnover</p>
+
+					<div style="border: 1px solid #ccc; padding: 10px; margin-top: 15px; background-color: #3a3a3a;">
+						<ul>
+							<li><strong>Problem:</strong> HR wants to identify employees who may leave within
+								the next 6 months.</li>
+							<li><strong>Data:</strong> Employment history, number of vacation days, number of overtime hours,
+								annual review scores, training participation.</li>
+							<li><strong>Model predicts:</strong> Probability of leaving the company (churn
+								prediction).</li>
+						</ul>
+					</div>
+
+					<p class="fragment">📌 This is just one example – other projects can involve e.g., logistics, customer
+						service, test error analysis, sales, helpdesk...</p>
+
+					<aside class="notes">
+						<p><strong>Slide goal:</strong> Show participants that ML projects don't have to be only about
+							image classification or speech recognition – they can be used in unconventional,
+							internal company processes.</p>
+
+						<p><strong>Typical participant responses – what you can expect:</strong></p>
+						<ul>
+							<li><em>"I'd like to predict when a user will cancel the app."</em></li>
+							<li><em>"Predicting whether a given customer will buy something in the next week."</em></li>
+							<li><em>"Automatic classification of support tickets based on content."</em></li>
+							<li><em>"Predicting errors in automated tests."</em></li>
+						</ul>
+
+						<p><strong>Unconventional, interesting directions you can suggest if the discussion
+								dies down:</strong></p>
+						<ul>
+							<li><strong>AI in HR:</strong> predicting turnover, matching people to projects, analyzing
+								burnout risk based on calendar / system behavior.</li>
+							<li><strong>AI in testing:</strong> detecting repeatable errors based on test history
+								(regression in testing tests 😉).</li>
+							<li><strong>AI in emails:</strong> classifying customer tone / sentiment
+								analytics.</li>
+							<li><strong>AI in Agile projects:</strong> predicting whether a task will be delayed based
+								on commit and ticket history.</li>
+						</ul>
+
+						<p><strong>How to help participants who get stuck?</strong></p>
+						<ul>
+							<li>Ask guiding questions:
+								<ul>
+									<li>"What data do you work with most often?"</li>
+									<li>"What in your daily work is tedious and could be automated?"</li>
+									<li>"Do you have any repeatable decisions that you make based on data?"
+									</li>
+								</ul>
+							</li>
+							<li>Remind them it doesn't have to be a real-life project – it can be hypothetical, fun, or
+								experimental.</li>
+							<li>Encourage thinking: "What could AI do for me?"</li>
+						</ul>
+
+						<p><strong>What can you do with chat responses?</strong></p>
+						<ul>
+							<li>Pick 1-2 and turn them into a "mini live consultation" – break down the participant's idea into
+								problem, data, model.</li>
+							<li>Show that even imperfect data can be attempted to model – it's about the way of thinking.
+							</li>
+							<li>Don't judge – ask follow-up questions! Even an idea that initially seems weak can
+								be refined together.</li>
+						</ul>
+					</aside>
+				</section>
+
+			</section>
+			<!-- #endregion -->
+
+			<section>
+				<h2>🍽️ Lunch break – 30 minutes</h2>
+				<p class="fragment">We're back at 15:00</p>
+				<aside class="notes">
+					Lunch break: 45 minutes – ensure a variety of dishes and time for networking.
+				</aside>
+			</section>
+
+			<!-- #region Temat - DEMO - COLAB - GROUPOWE -->
+			<section>
+				<h2>DEMO – SPAM vs NOT-SPAM classifier</h2>
+				<p>Mini-project: detecting spam based on message content</p>
+				<ul>
+					<li class="fragment">Data: short email messages (e.g., "Win a prize", "Meeting at 10am")</li>
+					<li class="fragment">Model: Logistic Regression / Naive Bayes</li>
+					<li class="fragment">Result: SPAM / NOT-SPAM classification + probability</li>
+				</ul>
+				<aside class="notes">
+					📌 Show the code in Colab. Participants will see step by step:
+					<br><br>
+					✅ How we transform text into vectors (CountVectorizer → word matrix)
+					<br>
+					✅ How the model learns (Logistic Regression)
+					<br>
+					✅ How we check what it predicted – and with what probability
+					<br><br>
+					🧠 Mention that this is a simplified example – but one that shows ML in action from A to
+					Z.
+					<br><br>
+					❓ Encourage participants to type their own sentences (e.g., "Here is your invoice") and check whether the model
+					considers them spam.
+				</aside>
+			</section>
+
+			<section>
+				<h2>Exercise: check your text!</h2>
+				<p>📩 Type your own email message and see if it's classified as spam</p>
+				<ul>
+					<li class="fragment">Change the text and see the result + probability</li>
+					<li class="fragment">Test different cases (e.g., "free offer", "deadline change")</li>
+					<li class="fragment">Try to guess which words have the biggest impact!</li>
+				</ul>
+				<aside class="notes">
+					This is the moment for experimentation. Give participants 5-10 minutes.
+					<br><br>
+					👨‍💻 Encourage: "Type something from work, something typical – or surprising."
+					<br>
+					Then show in the notebook which words the model considers most spammy or not-spammy (step 6).
+					<br><br>
+					📈 Additionally, you can mention: "We're only changing data, but this is also a form of tuning!" – this smoothly
+					introduces the concept of <em>feature importance</em>.
+				</aside>
+			</section>
+
+			<section style="font-size: 0.6em;">
+				<h2>🛠️ Extended exercise – SPAM/NOT-SPAM Classifier</h2>
+				<ul>
+					<li><strong>Add your own data</strong>
+						<ul>
+							<li>Add 3 SPAM and 3 NOT-SPAM messages.</li>
+							<li>Come up with them yourself or look in your emails.</li>
+							<li><em>Hint:</em> use <code>X.extend([...])</code> and <code>y.extend([...])</code>
+							</li>
+						</ul>
+					</li>
+					<li><strong>Test your own messages</strong>
+						<ul>
+							<li>Type 5 of your own text examples.</li>
+							<li>Check how the model classifies them: SPAM or NOT-SPAM.</li>
+							<li><em>Hint:</em> use <code>model.predict(...)</code></li>
+						</ul>
+					</li>
+					<li><strong>Experiment with parameters</strong>
+						<ul>
+							<li>Change <code>CountVectorizer</code> settings.</li>
+							<li>Examples:
+								<ul>
+									<li><code>stop_words='english'</code></li>
+									<li><code>ngram_range=(1,2)</code></li>
+								</ul>
+							</li>
+							<li><em>Hint:</em>
+								<code>CountVectorizer(stop_words='english', ngram_range=(1,2))</code>
+							</li>
+						</ul>
+					</li>
+					<li><strong>Brief reflection</strong>
+						<ul>
+							<li>What has a bigger impact on effectiveness: a better model or better data?</li>
+						</ul>
+					</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2>☕ Coffee break – 15 minutes</h2>
+				<p class="fragment">Time for coffee!</p>
+				<p>We're back at ...</p>
+				<aside class="notes">
+					Coffee break: 15 minutes – check if there is fresh coffee and pastries.
+				</aside>
+			</section>
+
+			<section>
+				<h2>🧬 Creative thinking: AI in an unusual place</h2>
+				<p class="fragment">Where could AI work, but it's not there yet today?</p>
+				<ul>
+					<li class="fragment">🧐 Humor analysis in emails?</li>
+					<li class="fragment">🎨 Automatic playlist creation based on mood?</li>
+					<li class="fragment">🛒 Grocery shopping optimization?</li>
+				</ul>
+				<p class="fragment" style="margin-top: 1em;">👉 Come up with your own idea and write it in the chat!</p>
+				<aside class="notes">
+					<p>Introduction:</p>
+					<ul>
+						<li>Ask: "AI is changing our lives in known areas, but... where else can it
+							step in?"</li>
+						<li>Spark creativity: "Let's dream today. Even the craziest ideas are
+							welcome!"</li>
+					</ul>
+
+					<p>Inspiration/anecdote:</p>
+					<ul>
+						<li>Tell a short story: "A certain startup created an AI that analyzes voice tone during
+							phone calls with customers and automatically suggests to the consultant that the caller
+							is getting irritated, before harsh words are even spoken. A 'mood meter' in a call center."</li>
+						<li>Explain: "This shows that AI can work where even we don't always notice
+							mood changes."</li>
+					</ul>
+
+					<p>Discussion moderation:</p>
+					<ul>
+						<li>Give participants 2 minutes to type their ideas.</li>
+						<li>Pick 2-3 examples and briefly comment on them: "Great idea, what would be the biggest
+							challenge?"</li>
+					</ul>
+
+					<p>Closing:</p>
+					<ul>
+						<li>Emphasize: "AI is a tool for creativity - not just automation. In the future, it will
+							support us where we don't expect it today."</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section style="font-size: 0.8em;">
+				<h2>🚫 Beginner mistakes in AI / ML</h2>
+				<ul>
+					<li class="fragment">🔢 Using too little data – the model "memorizes"</li>
+					<li class="fragment">🔁 Training and testing on the same data – falsified results</li>
+					<li class="fragment">🔍 Focusing on the model, not on data quality</li>
+					<li class="fragment">🧪 No validation – we don't know how the model works outside the lab</li>
+					<li class="fragment">🏗️ Overly complex model for a simple problem</li>
+					<li class="fragment">🎯 Optimizing "for metrics", not for the real problem</li>
+				</ul>
+				<p class="fragment" style="font-size: 1.1em; margin-top: 1.5em;">🧠 In ML, first understand the problem. Then
+					model.</p>
+
+				<aside class="notes">
+					<p><strong>Intro:</strong></p>
+					<p>
+						At this stage, participants have already seen several examples of models in action – they may feel that
+						everything works "magically well". This slide is meant to ground them and show typical mistakes that
+						almost everyone makes when starting their adventure with AI/ML.
+					</p>
+
+					<p><strong>What to say at each point:</strong></p>
+					<ul>
+						<li><strong>🔢 Too little data:</strong><br>
+							With a small sample, the model memorizes – instead of generalizing, it simply remembers the data.
+							Metaphor: it's like a student who got 5 examples for the test and memorized them.
+							They'll answer those 5 perfectly, but when they get new ones – they don't know what to do.</li>
+
+						<li><strong>🔁 Training and testing on the same data:</strong><br>
+							The model learns from something, and then we test it on the same thing – the result is an illusion of effectiveness.
+							Metaphor: it's like someone training for an exam with the answer sheet – great score,
+							zero knowledge.</li>
+
+						<li><strong>🔍 Focusing on the model, not on data:</strong><br>
+							People spend hours choosing algorithms but skip data quality. In practice, 80% of
+							the work is understanding, cleaning, and thinking through data. Cooking metaphor: the most expensive
+							kitchen robot is useless if you have rotten ingredients.</li>
+
+						<li><strong>🧪 No validation:</strong><br>
+							The model works great in the lab, then fails in the real world because it wasn't
+							tested on new data. In ML, you need side validation – a separate dataset
+							that the model sees for the first time.</li>
+
+						<li><strong>🏗️ Overly complex model:</strong><br>
+							A common mistake – because since neural networks exist, we want to use them even for simple tasks.
+							Meanwhile, simple models often work more stably and are easier to explain. Metaphor:
+							don't use a jackhammer to push in a thumbtack.</li>
+
+						<li><strong>🎯 Optimizing for metrics:</strong><br>
+							Sometimes a model has great accuracy or F1-score, but doesn't meet the business goal. Example:
+							a credit model says "yes" to everyone and has 95% effectiveness – because 95% of people pay back anyway.
+							But that doesn't mean it distinguishes risk well. Numbers are not the goal – they should help make
+							better decisions.</li>
+					</ul>
+
+					<p><strong>Key takeaway:</strong><br>
+						A good model is not the one with the best metric, but the one that works in practice. Understanding
+						context and data is more important than hyperparameter tuning.</p>
+
+					<p><strong>Engagement:</strong><br>
+						Ask: "Which of these mistakes have you seen in yourself or others?" – encourage stories from
+						projects, testing, integration. Even a short exchange can spark a valuable discussion about
+						practice.</p>
+				</aside>
+			</section>
+
+			<!-- #endregion -->
+
+			<!-- #region Temat - Typy uczenia -->
+
+			<section>
+
+				<section>
+					<h1>Types of Machine Learning</h1>
+					<p>Supervised, Unsupervised, Semi-supervised, Reinforcement</p>
+					<aside class="notes">
+						We will present the four main types of learning: supervised, unsupervised, semi-supervised, and through experience.
+						Each
+						has different applications and requirements. Let's start with an analogy to how people learn.
+					</aside>
+				</section>
+
+				<!-- #region QUIZ SUPERVISED / UNSUPERVISED -->
+
+				<section>
+					<h2>Quiz: Supervised or Unsupervised?</h2>
+					<p>👍 Supervised = we train on answers<br>🎉 Unsupervised = model searches for patterns on its own</p>
+					<p style="font-size: 0.8em; margin-top: 1em;">React with emoji on Zoom: 👍 = Supervised | 🎉 =
+						Unsupervised</p>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Quiz 1/6</h2>
+					<p>📄 A model recognizing document type (e.g., invoice, order)</p>
+					<small>👍 Supervised = we train on answers | 🎉 Unsupervised = model searches on its own</small>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Quiz 1/6</h2>
+					<p>📄 A model recognizing document type (e.g., invoice, order)</p>
+					<p style="margin-top: 2em;">➡️ <strong>👍 Supervised</strong></p>
+					<p style="font-size: 0.8em; color: #ccc; margin-top: 1em;">
+						The model receives an example + label ("this is an invoice"), so it learns from hints.
+					</p>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Quiz 2/6</h2>
+					<p>🛒 An algorithm grouping customers by purchasing behavior</p>
+					<small>👍 Supervised = we train on answers | 🎉 Unsupervised = model searches on its own</small>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Quiz 2/6</h2>
+					<p>🛒 An algorithm grouping customers by purchasing behavior</p>
+					<p style="margin-top: 2em;">➡️ <strong>🎉 Unsupervised</strong></p>
+					<p style="font-size: 0.8em; color: #ccc; margin-top: 1em;">
+						No labels – the model searches for groups and similarities between customers on its own.
+					</p>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Quiz 3/6</h2>
+					<p>🖼️ A model learning to recognize plant species from labeled photos</p>
+					<small>👍 Supervised = we train on answers | 🎉 Unsupervised = model searches on its own</small>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Quiz 3/6</h2>
+					<p>🖼️ A model learning to recognize plant species from labeled photos</p>
+					<p style="margin-top: 2em;">➡️ <strong>👍 Supervised</strong></p>
+					<p style="font-size: 0.8em; color: #ccc; margin-top: 1em;">
+						Data is labeled (plant species), so we train the model on examples with answers.
+					</p>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Quiz 4/6</h2>
+					<p>📦 A system grouping orders by customer characteristics</p>
+					<small>👍 Supervised = we train on answers | 🎉 Unsupervised = model searches on its own</small>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Quiz 4/6</h2>
+					<p>📦 A system grouping orders by customer characteristics</p>
+					<p style="margin-top: 2em;">➡️ <strong>🎉 Unsupervised</strong></p>
+					<p style="font-size: 0.8em; color: #ccc; margin-top: 1em;">
+						We group customers without predefined categories – the model searches for patterns on its own.
+					</p>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Bonus Quiz 5/6</h2>
+					<p>🚑 A model classifying emergency room reports by urgency</p>
+					<small>👍 Supervised = we train on answers | 🎉 Unsupervised = model searches on its own</small>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Bonus Quiz 5/6</h2>
+					<p>🚑 A model classifying emergency room reports by urgency</p>
+					<p style="margin-top: 2em;">➡️ <strong>👍 Supervised</strong></p>
+					<p style="font-size: 0.8em; color: #ccc; margin-top: 1em;">
+						Each report has an assigned urgency category – we train on ready-made answers.
+					</p>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Bonus Quiz 6/6</h2>
+					<p>🖼️ An algorithm grouping images by visual similarity</p>
+					<small>👍 Supervised = we train on answers | 🎉 Unsupervised = model searches on its own</small>
+				</section>
+
+				<section data-auto-animate>
+					<h2>Bonus Quiz 6/6</h2>
+					<p>🖼️ An algorithm grouping images by visual similarity</p>
+					<p style="margin-top: 2em;">➡️ <strong>🎉 Unsupervised</strong></p>
+					<p style="font-size: 0.8em; color: #ccc; margin-top: 1em;">
+						No labels for images – the model searches for similarities and groups them on its own.
+					</p>
+				</section>
+
+				<section>
+					<h2>🎉 Well done!</h2>
+					<p>Thanks for participating in the quick quiz! 🚀</p>
+				</section>
+				<!-- #endregion -->
+
+			</section>
+
+			<section style="font-size: 0.9em;">
+				<h2>📘 Supervised learning</h2>
+
+				<div
+					style="display: flex; gap: 2em; align-items: flex-start; justify-content: center; flex-wrap: wrap;">
+
+					<div style="flex: 1; min-width: 300px;">
+						<div class="fragment"
+							style="border: 1px solid #888; padding: 1em; border-radius: 5px; margin-bottom: 1em;">
+							<strong>Data + labels:</strong> the model knows the answers and learns to reproduce them
+						</div>
+						<div class="fragment" style="border: 1px solid #888; padding: 1em; border-radius: 5px;">
+							<strong>Examples:</strong> email classification, face recognition, price prediction
+						</div>
+					</div>
+
+					<div class="fragment" style="flex: 1; min-width: 300px; text-align: center;">
+						<img class="fragment" src="https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg"
+							alt="Teacher with student" />
+					</div>
+
+				</div>
+
+				<aside class="notes">
+					<p>
+						We give the model data + answer. We say: 'this email is spam, this is not'. After 1000 such examples
+						the model can guess on its own. Like a child learning that green light = you can go.<br>
+					</p>
+					<p>
+						It's like studying with flashcards – the model learns from examples with answers. Visually, it resembles a student
+						and
+						teacher in a classroom – the image helps remember it.
+					</p>
+				</aside>
+			</section>
+
+			<section style="font-size: 0.9em;">
+				<h2>🧩 Unsupervised learning</h2>
+
+				<div style="display: flex; gap: 2em; align-items: center; justify-content: center; flex-wrap: wrap;">
+
+					<div style="flex: 1; min-width: 300px;">
+						<div class="fragment"
+							style="border: 1px solid #888; padding: 1em; font-size: 0.95em; border-radius: 5px; margin-bottom: 1em;">
+							<strong>No labels:</strong> only data – the model searches for patterns and relationships on its own
+						</div>
+						<div class="fragment"
+							style="border: 1px solid #888; padding: 1em; font-size: 0.95em; border-radius: 5px;">
+							<strong>Examples:</strong> customer segmentation, shopping basket analysis, clustering
+						</div>
+					</div>
+
+					<div class="fragment" style="flex: 1; min-width: 300px; text-align: center;">
+						<img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/K-means_convergence.gif"
+							alt="Cluster analysis" />
+						<p style="font-size: 0.3em; color: #555; margin-top: 0.5em;">
+							Source: <a href="https://commons.wikimedia.org/wiki/File:K-means_convergence.gif"
+								target="_blank">Xargex</a>,
+							<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>,
+							via Wikimedia Commons
+						</p>
+					</div>
+
+				</div>
+
+				<aside class="notes">
+					"Here we don't say what is what – we just throw in data and say 'figure it out yourself'. It's like
+					throwing people at a party and seeing who talks to whom. This is how, for example, customer grouping works in
+					e-commerce."
+				</aside>
+			</section>
+
+			<section style="font-size: 0.9em;">
+				<h2>🌓 Semi-supervised learning</h2>
+
+				<div
+					style="display: flex; gap: 2em; align-items: flex-start; justify-content: center; flex-wrap: wrap;">
+
+					<div style="flex: 1; min-width: 300px;">
+						<div class="fragment"
+							style="border: 1px solid #888; padding: 0.5em; border-radius: 5px; margin-bottom: 0.5em;">
+							<strong>Part of the data is labeled:</strong> the model learns from labeled examples and
+							generalizes to the rest
+						</div>
+						<div class="fragment" style="border: 1px solid #888; padding: 0.5em; border-radius: 5px;">
+							<strong>Examples:</strong> document classification, email analysis with partial labeling
+						</div>
+					</div>
+
+					<div class="fragment" style="flex: 1; min-width: 300px; text-align: center;">
+						<img src="https://c.pxhere.com/images/bd/33/c08df26c4b45d7bb71bff6235fb4-1600621.jpg!d"
+							alt="Partial teaching" style="max-height: 300px; max-width: 100%; border-radius: 5px;" />
+					</div>
+
+				</div>
+
+				<aside class="notes">
+					"Imagine we have 10 thousand emails, but only 300 of them were labeled by someone. We don't want to
+					label the rest manually – the model will try to learn from the ones it has. Like 'I know a bit, I
+					guess a bit'."
+
+					Note:
+					Say that this is a commonly encountered option in companies: lots of data, little time for labeling.
+					Practical and often effective.
+				</aside>
+			</section>
+
+			<section>
+
+				<section style="font-size: 0.9em;">
+					<h2>🕹️ Reinforcement learning</h2>
+
+					<div
+						style="display: flex; gap: 2em; align-items: flex-start; justify-content: center; flex-wrap: wrap;">
+
+						<div style="flex: 1; min-width: 300px;">
+							<div class="fragment"
+								style="border: 1px solid #888; padding: 0.5em; border-radius: 5px; margin-bottom: 0.5em;">
+								<strong>The agent learns by doing:</strong> tries, makes mistakes, receives
+								rewards
+							</div>
+							<div class="fragment" style="border: 1px solid #888; padding: 0.5em; border-radius: 5px;">
+								<strong>Examples:</strong> AI in games, robotics, self-learning control systems
+							</div>
+						</div>
+
+						<div class="fragment" style="flex: 1; min-width: 300px; text-align: center;">
+							<img src="https://live.staticflickr.com/1522/25717574115_a13441f167_b.jpg"
+								alt="Breakout Atari DQN"
+								style="max-height: 300px; max-width: 100%; border-radius: 5px;" />
+						</div>
+
+					</div>
+
+					<aside class="notes">
+						Reinforcement learning is like learning through experience – the agent doesn't get ready-made answers,
+						it just tries and sees what works.<br><br>
+
+						🔄 Principle: the agent takes actions → the environment reacts → the agent receives a reward or penalty.<br><br>
+
+						🎮 Show the example from the image – an AI that taught itself to play the Atari game (Breakout). Nobody
+						told it how to win – it learned by itself through thousands of attempts.<br><br>
+
+						🐶 You can compare it to a dog learning the "sit" command – it doesn't know what it means, but if after
+						the command and action it gets a treat, it starts to understand "ah, this pays off".<br><br>
+
+						⚠️ In real projects, RL is difficult – because you need a simulated environment, good reward definitions,
+						and a lot of computing power. But it works great in games, robotics, traffic control.
+					</aside>
+				</section>
+
+				<section>
+					<h2>🕹️ Reinforcement learning – not just for gamers</h2>
+					<p class="fragment">🔁 You teach the agent to act in an environment through rewards and penalties</p>
+					<p class="fragment">📦 Real-world examples:</p>
+					<ul>
+						<li class="fragment">➡️ Airline ticket price optimization</li>
+						<li class="fragment">➡️ Energy management in buildings</li>
+						<li class="fragment">➡️ Warehouse traffic automation</li>
+					</ul>
+					<aside class="notes">
+						Reinforcement learning goes beyond games – it is used where systems learn optimal
+						decisions in changing environments.<br><br>
+
+						✈️ Airlines: the agent tests different pricing strategies and "learns" which prices maximize
+						profit under different conditions (e.g., day of the week, season).<br><br>
+
+						🏢 Buildings: RL can control air conditioning or heating – the reward is e.g., energy savings +
+						user comfort.<br><br>
+
+						📦 Warehouses: robots learn efficient navigation and cooperation, to avoid congestion and
+						optimize routes.<br><br>
+
+						🔑 Emphasize: this is learning through consequences – like making decisions in a dynamic world, without
+						a map. In practice, it is often combined with simulation or a digital twin.
+					</aside>
+				</section>
+
+			</section>
+
+
+
+			<section>
+				<h2>Quiz: identify the learning type (1/7)</h2>
+				<small>Choose from: <strong>Supervised / Unsupervised / Semi-supervised /
+						Reinforcement</strong></small>
+				<p>🔍 A system analyzing X-rays and learning to diagnose tumors based on described cases
+				</p>
+				<p class="fragment"><small>Correct: <strong>Supervised</strong></small></p>
+				<aside class="notes">
+					This is an example of supervised learning. We have data and labels (diagnoses). Ask participants for the answer in
+					the chat.
+				</aside>
+			</section>
+
+			<section>
+				<h2>Quiz: identify the learning type (2/7)</h2>
+				<small>Choose from: <strong>Supervised / Unsupervised / Semi-supervised /
+						Reinforcement</strong></small>
+				<p>📊 A system analyzing purchase history and creating customer segments without predefined categories</p>
+				<p class="fragment"><small>Correct: <strong>Unsupervised</strong></small></p>
+				<aside class="notes">
+					This is unsupervised learning – no labels, the model groups data on its own. Ask the group what else
+					could be analyzed this way.
+				</aside>
+			</section>
+
+			<section>
+				<h2>Quiz: identify the learning type (3/7)</h2>
+				<small>Choose from: <strong>Supervised / Unsupervised / Semi-supervised /
+						Reinforcement</strong></small>
+				<p>🧾 A model learning to recognize document type (e.g., invoice, order) from 500 labeled and 10,000
+					unlabeled examples</p>
+				<p class="fragment"><small>Correct: <strong>Semi-supervised</strong></small></p>
+				<aside class="notes">
+					This is semi-supervised learning. Many companies have such data, but few resources to label them manually.
+				</aside>
+			</section>
+
+			<section>
+				<h2>Quiz: identify the learning type (4/7)</h2>
+				<small>Choose from: <strong>Supervised / Unsupervised / Semi-supervised /
+						Reinforcement</strong></small>
+				<p>🎮 An agent learning to play a game, collecting points and learning what leads to victory</p>
+				<p class="fragment"><small>Correct: <strong>Reinforcement</strong></small></p>
+				<aside class="notes">
+					Typical example of reinforcement learning. Works on the principle of "action → reward". Ask if anyone
+					has tested OpenAI Gym.
+				</aside>
+			</section>
+
+			<section>
+				<h2>Quiz: identify the learning type (5/7)</h2>
+				<small>Choose from: <strong>Supervised / Unsupervised / Semi-supervised /
+						Reinforcement</strong></small>
+				<p>🎓 A system recommending online courses based on user clicks, ratings, and data from courses
+					that the user only partially watched</p>
+				<p class="fragment"><small>Correct: <strong>Semi-supervised</strong></small></p>
+				<aside class="notes">
+					We have both labeled data (e.g., ratings) and incomplete data (partially watched courses). The model
+					can use both types of information.
+				</aside>
+			</section>
+
+			<section>
+				<h2>Quiz: identify the learning type (6/7)</h2>
+				<small>Choose from: <strong>Supervised / Unsupervised / Semi-supervised /
+						Reinforcement</strong></small>
+				<p>🚗 A self-driving car learning driver behavior from video recordings and sensor data,
+					but without information on whether maneuvers were performed correctly</p>
+				<p class="fragment"><small>Correct: <strong>Unsupervised</strong></small></p>
+				<aside class="notes">
+					No labels (no "good/bad maneuver" evaluation), so the model searches for patterns in behavior on its own. This can
+					be part of a system for later classification or label generation.
+				</aside>
+			</section>
+
+			<section>
+				<h2>Quiz: identify the learning type (7/7)</h2>
+				<small>Choose from: <strong>Supervised / Unsupervised / Semi-supervised /
+						Reinforcement</strong></small>
+				<p>🤖 A robot in a warehouse learning how to most efficiently carry packages, collecting points for speed and
+					collision avoidance</p>
+				<p class="fragment"><small>Correct: <strong>Reinforcement</strong></small></p>
+				<aside class="notes">
+					Classic example of reinforcement learning: the robot learns based on rewards (points) and penalties (e.g.,
+					collisions). Ask participants how such environments can be simulated.
+				</aside>
+			</section>
+
+			<section style="font-size: 0.6em;">
+				<h2>📚 Summary: types of machine learning</h2>
+				<table style="margin-top: 1em; width: 100%; border-collapse: collapse;">
+					<thead>
+						<tr style="background-color: #444; color: white;">
+							<th style="padding: 0.6em; border: 1px solid #666;">🧠 Type</th>
+							<th style="padding: 0.6em; border: 1px solid #666;">📝 Description</th>
+							<th style="padding: 0.6em; border: 1px solid #666;">💼 Examples</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="fragment">
+							<td style="padding: 0.6em; border: 1px solid #666;">🎯 Supervised</td>
+							<td style="padding: 0.6em; border: 1px solid #666;">Data with labels – we train on
+								examples</td>
+							<td style="padding: 0.6em; border: 1px solid #666;">SPAM/NOT-SPAM, housing prices</td>
+						</tr>
+						<tr class="fragment">
+							<td style="padding: 0.6em; border: 1px solid #666;">🧩 Unsupervised</td>
+							<td style="padding: 0.6em; border: 1px solid #666;">No labels – the model searches for patterns on its own
+							</td>
+							<td style="padding: 0.6em; border: 1px solid #666;">Customer segmentation, behavior analysis
+							</td>
+						</tr>
+						<tr class="fragment">
+							<td style="padding: 0.6em; border: 1px solid #666;">⚖️ Semi-supervised</td>
+							<td style="padding: 0.6em; border: 1px solid #666;">Part of data labeled – the rest without</td>
+							<td style="padding: 0.6em; border: 1px solid #666;">Recommendation systems, documents</td>
+						</tr>
+						<tr class="fragment">
+							<td style="padding: 0.6em; border: 1px solid #666;">🎮 Reinforcement</td>
+							<td style="padding: 0.6em; border: 1px solid #666;">Agent learns through rewards/penalties</td>
+							<td style="padding: 0.6em; border: 1px solid #666;">Games, robots, price optimization</td>
+						</tr>
+					</tbody>
+				</table>
+				<p class="fragment" style="margin-top: 1em; text-align: center;">👉 Each type has its application.
+					Key: match it to the problem!</p>
+
+				<aside class="notes">
+					<p><strong>🎯 Supervised:</strong> "Imagine a student with an exercise book. They have an example +
+						answer. This is exactly how supervised learning works – we train on ready-made labels, e.g., email =
+						SPAM."</p>
+
+					<p><strong>🧩 Unsupervised:</strong> "This time – no labels. It's like throwing people at a party and
+						checking who talks to whom. The model groups data on its own, e.g., by purchasing similarities."</p>
+
+					<p><strong>⚖️ Semi-supervised:</strong> "Half and half – we have a few labels, the rest is a free-for-all.
+						It's like giving a student 5 answers, and they have to figure out the rest. Very
+						practical in companies."</p>
+
+					<p><strong>🎮 Reinforcement:</strong> "Here the student doesn't get answers, just a point for good
+						behavior. It resembles teaching a dog: 'sit' → treat. The agent tries, gets a reward, and improves."</p>
+
+					<p><strong>👉 Key takeaway:</strong> "In ML, first the question: what do we want to achieve – and only then: which
+						type of learning to choose?"</p>
+				</aside>
+			</section>
+
+
+			<!-- #endregion -->
+
+			<!-- #region Temat - Case study: AI w firmach i retrospekcja -->
+			<section>
+				<h2>Case study: AI in companies (less obvious)</h2>
+				<p>How do companies use AI in daily operations?</p>
+				<ul>
+					<li class="fragment">🏥 Hospital – priority classification of emergency system reports
+						(supervised)</li>
+					<li class="fragment">🏦 Bank – detecting suspicious operations without predefined patterns
+						(unsupervised)</li>
+					<li class="fragment">🎧 Music service – a model that tests new playlists on its own and learns which ones
+						generate engagement (reinforcement)</li>
+				</ul>
+				<aside class="notes">
+					Instead of classic BigTech examples – let's show less obvious AI applications that make sense
+					also in large IT organizations. Encourage participants to reflect: do they see similar needs among
+					clients they work with? Or in projects they participated in?
+				</aside>
+			</section>
+
+			<section>
+				<h2>Day 1 Retrospective</h2>
+				<ul>
+					<li class="fragment">What do you remember?</li>
+					<li class="fragment">What surprised you?</li>
+					<li class="fragment">What are you looking forward to tomorrow?</li>
+				</ul>
+				<aside class="notes">
+					Relaxed conversation to wrap up. Let participants speak. Encourage them to leave 1 sentence in
+					the chat as an end-of-day reflection.
+				</aside>
+			</section>
+
+			<section style="font-size: 0.7em;">
+				<h2>🧠 What's next?</h2>
+				<p class="fragment" style="font-size: 1.2em;">Today we built the foundations: what AI is, how ML works,
+					and how models are created.</p>
+
+				<p class="fragment" style="margin-top: 2em; font-size: 1.1em;">And tomorrow...</p>
+
+				<ul class="fragment" style="font-size: 0.8em; margin-top: 1.2em;">
+					<li class="fragment">🤯 We'll look inside <strong>language models</strong> – how does an LLM "know" what
+						to say?</li>
+					<li class="fragment">🔤 You'll see what "token" really means – and how it affects cost and meaning
+						of output</li>
+					<li class="fragment">💬 You'll write <strong>your own prompt</strong> – and refine it like a professional
+						AI whisperer</li>
+					<li class="fragment">📦 You'll learn <strong>which models to choose when</strong> – and why
+						"bigger" doesn't always
+						mean "better"</li>
+					<li class="fragment">🎭 We'll tackle the question: <strong>what can AI really do, and where does it just
+							pretend?</strong></li>
+				</ul>
+
+				<p class="fragment" style="margin-top: 2em; font-size: 1em; color: #ccc;">Does AI understand? Or does it just
+					guess? And... can you trust it with important decisions?</p>
+
+				<p class="fragment" style="margin-top: 1em; font-size: 1em;">➡️ See you tomorrow!</p>
+
+				<aside class="notes">
+					You can end with a question to the group: "What are you leaving with today? What surprised you the most?"
+					Announce that tomorrow:
+					<ul>
+						<li>You'll talk about the limits of trust in AI</li>
+						<li>You'll show where AI actually makes a difference – and where you need to be careful</li>
+					</ul>
+				</aside>
+			</section>
+
+
+			<!-- #endregion -->
+		</div>
+	</div>
+
+	<script src="../../dist/reveal.js"></script>
+	<script src="../../plugin/notes/notes.js"></script>
+	<script src="../../plugin/markdown/markdown.js"></script>
+	<script src="../../plugin/highlight/highlight.js"></script>
+	<script>
+		Reveal.initialize({
+			hash: true,
+			plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+			pdfSeparateFragments: false
+		});
+	</script>
+</body>
+
+</html>

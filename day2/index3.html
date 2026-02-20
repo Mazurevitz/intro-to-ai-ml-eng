@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Introduction to AI and ML</title>
+    <link rel="stylesheet" href="../../dist/reset.css">
+    <link rel="stylesheet" href="../../dist/reveal.css">
+    <link rel="stylesheet" href="../../dist/theme/black.css">
+    <link rel="stylesheet" href="../../plugin/highlight/monokai.css">
+    <style>
+        .reveal:focus {
+            outline: none;
+        }
+
+        .reveal *:focus {
+            outline: none;
+        }
+
+        .reveal * {
+            caret-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <title>AI Training – Day 2</title>
+
+            <!-- #region - Welcome slides and agenda -->
+            <section>
+                <h1>Welcome to Day 2!</h1>
+                <p>Today: LLMs, AI capabilities</p>
+            </section>
+
+            <section style="font-size: 0.8em;">
+                <h2>📅 Agenda – Day 2</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 3em; font-size: 0.58em;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <ul>
+                            <li class="fragment"><strong>09:00–10:15</strong> – ML in Practice: classification and clustering
+                                <ul>
+                                    <li>Supervised Learning (exercises)</li>
+                                    <li>Unsupervised Learning (exercises)</li>
+                                </ul>
+                            </li>
+                            <li class="fragment"><strong>10:15–10:45</strong> – ML in Practice: semi-supervised +
+                                reinforcement <ul>
+                                    <li>Exercises: self-training and mini-simulation</li>
+                                </ul>
+                            </li>
+                            <li class="fragment"><strong>10:45–11:00</strong> – ☕ Coffee break</li>
+                            <li class="fragment"><strong>11:00–12:00</strong> – Large Language Models (LLM) <ul>
+                                    <li>How LLMs work (tokens, attention, transformers)</li>
+                                    <li>Types of models: Foundation, Fine-Tuned, RAG</li>
+                                </ul>
+                            </li>
+                            <li class="fragment"><strong>12:00–12:30</strong> – Mini LLM in Colab <ul>
+                                    <li>Exercise: imitation + a real mini-LLM</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; min-width: 300px;">
+                        <ul>
+                            <li class="fragment"><strong>12:30–13:30</strong> – AI Agents and automation <ul>
+                                    <li>What are AI agents?</li>
+                                    <li>Risks and opportunities</li>
+                                    <li>Workshop: building a mini-agent in n8n</li>
+                                </ul>
+                            </li>
+                            <li class="fragment"><strong>13:30–14:00</strong> – 🍽️ Lunch break</li>
+                            <li class="fragment"><strong>14:00–14:30</strong> – AI capabilities and limitations <ul>
+                                    <li>Case studies, usage examples</li>
+                                    <li>Mini-discussion: "Will this work?"</li>
+                                </ul>
+                            </li>
+                            <li class="fragment"><strong>14:30–15:15</strong> – Prompt engineering in practice <ul>
+                                    <li>What is a prompt?</li>
+                                    <li>5 rules for effective prompting</li>
+                                    <li>Workshop: creating your own prompts</li>
+                                </ul>
+                            </li>
+                            <li class="fragment"><strong>15:15–15:30</strong> – ☕ Coffee break</li>
+                            <li class="fragment"><strong>15:30–16:15</strong> – Implementing AI in the company <ul>
+                                    <li>What does the implementation process look like?</li>
+                                    <li>Costs, data, security</li>
+                                </ul>
+                            </li>
+                            <li class="fragment"><strong>16:15–17:00</strong> – Summary and Q&A <ul>
+                                    <li>Reflection: what did you take away?</li>
+                                    <li>Open questions and feedback session</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- #endregion -->
+
+            <!-- #region - LLM – how they work, what types exist, what to choose  -->
+
+            <section>
+                <h2>🤖 What are LLMs?</h2>
+                <ul>
+                    <li class="fragment">LLM = Large Language Model</li>
+                    <li class="fragment">Trained on billions of tokens</li>
+                    <li class="fragment">Predicts the next words/tokens – doesn't understand, but guesses (and does it brilliantly)</li>
+                </ul>
+                <aside class="notes">
+                    Imagine an ultra-intelligent autocomplete. One that reads 100 GB of text and guesses what
+                    comes
+                    next. LLMs don't understand meaning – but they are masters of context.
+                </aside>
+            </section>
+
+            <section>
+                <h2>🔧 How does an LLM work?</h2>
+                <ul>
+                    <li class="fragment">Inside: the Transformer architecture</li>
+                    <li class="fragment">Text is converted into tokens</li>
+                    <li class="fragment">The model learns dependencies and "guesses" the next token</li>
+                </ul>
+                <aside class="notes">
+                    It's not magic – it's math on steroids. The Transformer weighs each word in context and predicts
+                    the best
+                    next step.
+                    As if we were writing a sentence together with someone who knows billions of examples.
+                </aside>
+            </section>
+
+            <section style="font-size: 0.95em;">
+                <h2>🔤 How does text turn into tokens?</h2>
+
+                <p style="text-align: center;" class="fragment fade-in">
+                    <strong>Input:</strong> <code>I love machine learning!</code>
+                </p>
+
+                <p style="text-align: center;" class="fragment fade-in">
+                    <strong>Tokens:</strong>
+                    <span
+                        style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #e0e0e0; margin: 0.2em;">I</span>
+                    <span
+                        style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #d0f0ff; margin: 0.2em;">
+                        love</span>
+                    <span
+                        style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #ffd0e0; margin: 0.2em;">
+                        machine</span>
+                    <span
+                        style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #c0ffd0; margin: 0.2em;">
+                        learning</span>
+                    <span
+                        style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #ffe0b0; margin: 0.2em;">!</span>
+                </p>
+
+                <p class="fragment fade-in" style="text-align: center; margin-top: 1em; font-size: 0.85em;">
+                    ⚠️ Sometimes a token is a <strong>whole word</strong>, sometimes just a <strong>piece of a word</strong> (e.g.
+                    "learn" and "ing")
+                </p>
+
+                <aside class="notes">
+                    A token is not always a word. It can be a word, a piece of a word, punctuation – the model only knows numbers
+                    assigned to such tokens.<br>
+                    Prepare several different texts (technical, funny, with emoji) and let the group choose which one
+                    to tokenize.<br>
+                    Show that tokens ≠ words — sometimes one word is several tokens.
+                </aside>
+            </section>
+
+            <section>
+
+                <section style="font-size: 0.95em;">
+                    <h2>🧠 Tokenization is not always obvious</h2>
+
+                    <p style="text-align: center;" class="fragment fade-in">
+                        <strong>Input:</strong> <code>unbelievable 😱🔥</code>
+                    </p>
+
+                    <p style="text-align: center;" class="fragment fade-in">
+                        <strong>Tokens:</strong>
+                        <span
+                            style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #e0d4f7; margin: 0.2em;">un</span>
+                        <span
+                            style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #d0e0ff; margin: 0.2em;">believ</span>
+                        <span
+                            style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #c0ffd0; margin: 0.2em;">able</span>
+                        <span
+                            style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #f7d7d7; margin: 0.2em;">😱</span>
+                        <span
+                            style="display: inline-block; padding: 0.3em 0.6em; border-radius: 4px; color: #191919; background: #ffd7ae; margin: 0.2em;">🔥</span>
+                    </p>
+
+                    <p class="fragment fade-in" style="text-align: center; margin-top: 1em; font-size: 0.85em;">
+                        🧩 Even a single word can split into 3 tokens, and emoji can be separate tokens or a
+                        sequence!
+                    </p>
+
+                    <aside class="notes">
+                        This is a great moment to show a surprise: "Unbelievable" can be 3 tokens, and emoji are
+                        separate
+                        tokens – or several!
+                        You can ask: "How many tokens does 😅 have according to the OpenAI tokenizer?" and paste a link to the online tool.
+                    </aside>
+                </section>
+
+                <section style="font-size: 0.9em;">
+                    <h2>🔢 Text tokenization – how does the model see it?</h2>
+
+                    <pre><code class="language-python" data-trim>
+              # Step 1 – install tokenizers
+              !pip install tiktoken
+                </code></pre>
+
+                    <pre class="fragment"><code class="language-python" data-trim>
+              # Step 2 – import the OpenAI tokenizer
+              import tiktoken
+              enc = tiktoken.get_encoding("cl100k_base")
+                </code></pre>
+
+                    <pre class="fragment"><code class="language-python" data-trim>
+              # Step 3 – input text
+              text = "I love machine learning!"
+              tokens = enc.encode(text)
+                </code></pre>
+
+                    <pre class="fragment"><code class="language-python" data-trim>
+              # Step 4 – result
+              print(tokens)           # [40, 1212, 3026, 1345, 0]
+              print(len(tokens))      # number of tokens = cost + prompt length
+                </code></pre>
+
+                    <aside class="notes">
+                        Here you'll show that "word" and "token" are not the same thing. E.g. "learning" can be one token, but
+                        sometimes
+                        it will be "learn" and "ing".
+                        You can ask: "Who can guess how many tokens the sentence 'I love machine learning!' has?"
+                        Participants will see that prompts are counted by tokens – and that translates to costs and
+                        length.
+                    </aside>
+                </section>
+
+                <section style="font-size: 0.6em;">
+                    <h2>📊 Prompt comparison – structure, cost, result</h2>
+
+                    <p class="fragment"><strong>❌ General prompt – quick, but weak result</strong></p>
+                    <pre class="fragment"><code class="language-python" data-trim>
+              response = openai.ChatCompletion.create(
+                model="gpt-4-turbo",
+                messages=[
+                  {"role": "user", "content": "Generate tests for the application"}
+                ]
+              )
+                </code></pre>
+
+                    <p class="fragment"><em>🧾 Potential problem:</em> No context → generic answers, higher
+                        token
+                        count (AI guesses instead of hitting the mark)</p>
+
+                    <p class="fragment" style="margin-top: 1em;"><strong>✅ Optimized prompt – specific, cheap, and
+                            on target</strong></p>
+                    <pre class="fragment"><code class="language-python" data-trim>
+              prompt = (
+                "Write 3 unit tests for a login form.\n"
+                "The form contains email and password fields. Client-side validation.\n"
+                "Expected format: bulleted list with short descriptions."
+              )
+
+              response = openai.ChatCompletion.create(
+                model="gpt-4-turbo",
+                messages=[{"role": "user", "content": prompt}]
+              )
+                </code></pre>
+
+                    <p class="fragment"><em>🎯 Effect:</em> precise answer, fewer tokens, shorter generation time
+                    </p>
+
+                    <aside class="notes">
+                        You can run this as a mini cost analysis: the less ambiguity, the fewer tokens → lower
+                        cost → faster time.
+                        </br>
+                        Ask the question: "How many times have you seen a prompt like 'generate a report'?" – and show that adding
+                        context is the difference between a brief and a blank page.
+                        </br>
+                        Emphasize that you can't estimate the number of tokens "by eye". Even a space and a period can be
+                        a token!
+
+                    </aside>
+                </section>
+
+                <section>
+                    <h2>🧪 Live coding – tokens and prediction</h2>
+                    <pre><code class="language-python" data-trim>
+                  import openai
+                  openai.api_key = "YOUR_KEY"
+
+                  prompt = "Warsaw is the capital of"
+                  response = openai.ChatCompletion.create(
+                      model="gpt-4-turbo",
+                      messages=[{"role": "user", "content": prompt}],
+                      max_tokens=5
+                  )
+
+                  print(response['choices'][0]['message']['content'])
+                    </code></pre>
+                    <p class="fragment">❓ Guess: what will the continuation be?</p>
+                    <p class="fragment">➡️ Try changing the prompt and see how the result changes</p>
+                    <aside class="notes">
+                        Ask participants: "What do you think AI will add?" – e.g. "Poland"? And what if we write "Berlin
+                        is…"?
+                        Show how quickly you can test different prompts.
+                    </aside>
+                </section>
+
+            </section>
+
+            <section style="font-size: 0.95em;">
+                <h2>👂 Attention – how does it work?</h2>
+
+                <p class="fragment">Imagine you're at a crowded conference.</p>
+                <p class="fragment">There are dozens of conversations around you – but your brain automatically focuses on one
+                    voice.</p>
+                <p class="fragment">That's exactly what <strong>attention</strong> does: it weighs which information is important and which
+                    can be ignored.</p>
+
+                <div class="fragment" style="text-align: center; margin-top: 1.5em;">
+                    <span
+                        style="display: inline-block; padding: 0.4em 1em; background: #ccc; margin: 0.2em; border-radius: 5px;">I</span>
+                    <span
+                        style="display: inline-block; padding: 0.4em 1em; background: #aaa; margin: 0.2em; border-radius: 5px;">love</span>
+                    <span
+                        style="display: inline-block; padding: 0.4em 1em; background: #f77; margin: 0.2em; border-radius: 5px;"><strong>ML</strong></span>
+                </div>
+
+                <p class="fragment" style="text-align: center; font-size: 0.85em; color: #666;">
+                    The model "hears" everything, but focuses most on the word <strong>ML</strong> as the
+                    most important in context.
+                </p>
+
+                <aside class="notes">
+                    The attention mechanism works like our focus in a noisy room – it ignores the noise and focuses on
+                    what matters.<br>
+                    In language models: each token analyzes other tokens and assigns them a "weight" – the most important
+                    ones get greater influence. <br>
+                    Add an example: "John gave a gift to Tom because he had a birthday." – who had the birthday? The model learns
+                    to pick that up.
+
+                </aside>
+            </section>
+
+            <section style="font-size: 0.95em;">
+                <h2>🧠 How does an LLM work?</h2>
+
+                <div style="text-align: center; margin-bottom: 2em;">
+                    <p class="fragment fade-in">
+                        <strong>Input:</strong> <code>I love ML</code>
+                    </p>
+
+                    <p class="fragment fade-in" style="margin-top: 1em;">
+                        <strong>Tokenization:</strong>
+                        <span
+                            style="display: inline-block; padding: 0.4em 0.8em; background: #8ecae6; color: #000; border-radius: 5px; margin: 0.2em;">I</span>
+                        <span
+                            style="display: inline-block; padding: 0.4em 0.8em; background: #219ebc; color: #fff; border-radius: 5px; margin: 0.2em;">love</span>
+                        <span
+                            style="display: inline-block; padding: 0.4em 0.8em; background: #ffb703; color: #000; border-radius: 5px; margin: 0.2em;">ML</span>
+                    </p>
+
+                    <p class="fragment fade-in" style="margin-top: 1em;">
+                        <strong>Attention:</strong> the model analyzes dependencies between tokens
+                        <br />
+                        <span style="font-size: 0.85em; color: #999;">(e.g. "love" → strong relationship with "ML")</span>
+                    </p>
+
+                    <p class="fragment fade-in" style="margin-top: 1em;">
+                        <strong>Prediction:</strong>
+                        <span
+                            style="background: #fb8500; color: #fff; padding: 0.4em 0.8em; border-radius: 5px;">because</span>
+                        <span style="font-size: 0.8em; color: #999;">(or "so much", "since", etc.)</span>
+                    </p>
+                </div>
+
+                <aside class="notes">
+                    Tokens are not just "words" – they are building blocks from which the model constructs utterances.
+                    With this slide, you can easily explain that LLMs don't know "what", but guess "what comes next", based on
+                    enormous linguistic patterns.
+                </aside>
+            </section>
+
+            <section>
+                <h2>🧱 Types of language models</h2>
+                <ul>
+                    <li class="fragment"><strong>Foundation model:</strong> general-purpose, huge, no specialization (e.g.
+                        ChatGPT)
+                    </li>
+                    <li class="fragment"><strong>Fine-tuned:</strong> the same model, but trained on a specific
+                        topic (e.g.
+                        a model for CV analysis)</li>
+                    <li class="fragment"><strong>RAG:</strong> first searches for information in documents, then answers
+                    </li>
+                </ul>
+                <aside class="notes">
+                    Comparison to people:<br>
+                    Foundation = an encyclopedic student,<br>
+                    Fine-tuned = an invoice specialist,<br>
+                    RAG = someone who first searches the documentation, then answers.<br>
+                    This will help participants remember it quickly.
+                </aside>
+            </section>
+
+            <section>
+                <h2>📊 When to use which?</h2>
+                <ul>
+                    <li class="fragment"><strong>Foundation:</strong> creative tasks, testing, "chat with AI"</li>
+                    <li class="fragment"><strong>Fine-tuned:</strong> accuracy, specific tasks, e.g. CVs, log
+                        analysis</li>
+                    <li class="fragment"><strong>RAG:</strong> company chatbot, AI with access to documentation</li>
+                </ul>
+                <aside class="notes">
+                    If you have your own data – fine-tune.
+                    If you have your own sources – RAG.
+                    And if you want to chat about the meaning of life – foundation 😄
+                </aside>
+            </section>
+
+            <section>
+                <h2>📦 Popular LLM models</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Availability</th>
+                            <th>Characteristics</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fragment">
+                            <td><strong>ChatGPT</strong></td>
+                            <td>OpenAI</td>
+                            <td>Best known, general-purpose</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td><strong>Claude</strong></td>
+                            <td>Anthropic</td>
+                            <td>Safe, long contexts</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td><strong>Gemini</strong></td>
+                            <td>Google</td>
+                            <td>Integration with search engine</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td><strong>Mistral</strong></td>
+                            <td>Open source</td>
+                            <td>Lightweight, for local use</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <aside class="notes">
+                    Ask participants: which models have they used recently? Why?
+                    You can quickly show Poe.com or HuggingFace Chat to compare model "styles".
+                </aside>
+            </section>
+
+            <section>
+                <h2>🤔 What can an LLM do – and what can't it?</h2>
+                <ul>
+                    <li class="fragment">✅ Surprising eloquence, excellent syntax, summarization, data organization
+                    </li>
+                    <li class="fragment">❌ Doesn't "understand" the world – hallucinations, fabricating sources, confabulations</li>
+                    <li class="fragment">⚠️ No memory between sessions (unless you build it!)</li>
+                </ul>
+                <aside class="notes">
+                    An LLM doesn't know the truth – only probability. That's why it sometimes fabricates sources or lies convincingly. It's
+                    like talking to a very confident person without facts.
+                </aside>
+            </section>
+
+            <section>
+                <h2>🧠 Question</h2>
+                <p class="fragment">What type of LLM best fits your daily work or projects?</p>
+                <p class="fragment">Foundation? Fine-tuned? RAG?</p>
+                <p class="fragment">Type in the chat – we'll discuss 2–3 cases!</p>
+                <aside class="notes">
+                    A great moment for a short activation. Participants open up, see applications from
+                    others – and you
+                    pick up the context of what interests them.
+                </aside>
+            </section>
+            <!-- #endregion -->
+
+            <!-- #region - Mini-block: How LLM works under the hood  -->
+
+            <section>
+                <section style="font-size: 0.95em;">
+                    <h2>🔢 From text to tokens</h2>
+                    <ul>
+                        <li class="fragment">"AI is powerful" → <code>[7412, 318, 5939]</code> – tokens</li>
+                        <li class="fragment">Tokens = integers representing fragments of text</li>
+                        <li class="fragment">These numbers go to the <strong>embedding</strong> layer, which assigns
+                            them meaning in a vector space</li>
+                    </ul>
+                    <aside class="notes">
+                        You can show a visualization of tokens as colored blocks.
+                        Embedding is an "association dictionary" – e.g. the token "bank" has different vectors depending on context.
+                    </aside>
+                </section>
+
+                <section style="font-size: 0.95em;">
+                    <h2>🧠 Attention mechanism – what is important?</h2>
+                    <ul>
+                        <li class="fragment">Each token looks at other tokens in the sentence and assesses which are important
+                            to it</li>
+                        <li class="fragment">E.g. in the sentence: "The bank granted a loan" → "bank" <em>pays attention</em> to
+                            "loan"</li>
+                        <li class="fragment">This allows the model to understand context without linear ordering</li>
+                    </ul>
+                    <aside class="notes">
+                        Describe attention as a conversation – the model "listens" to everything and decides who to pay the most
+                        attention to.
+                        You can add an example: "John gave a gift to Tom because he had a birthday" – who had the birthday?
+                    </aside>
+                </section>
+
+                <section style="font-size: 0.95em;">
+                    <h2>🔄 Predicting the next tokens</h2>
+                    <ul>
+                        <li class="fragment">The model doesn't "understand" – it predicts the most probable next token
+                        </li>
+                        <li class="fragment">E.g. after "Warsaw is the capital of…" → "Poland" has the highest probability
+                        </li>
+                        <li class="fragment">The process repeats step by step until the end of generation</li>
+                    </ul>
+                    <aside class="notes">
+                        You can show an example prompt from the Playground: how AI generates a sentence by predicting token after
+                        token.
+                        Sometimes the result looks like an intelligent utterance, but it's just the effect of statistics.
+                    </aside>
+                </section>
+
+                <section>
+                    <h2>📊 LLM operation diagram</h2>
+                    <div style="background-color: white; display: inline-block; padding: 10px; border-radius: 8px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Transformer%2C_full_architecture.png/960px-Transformer%2C_full_architecture.png?20240806034211"
+                            alt="Transformer architecture" style="max-height: 500px; border-radius: 8px;" />
+                    </div>
+                    <aside class="notes">
+                        🔍 The diagram shows how the transformer model works – we go from left to right, step by step:
+
+                        1️⃣ **Tokenization → Input Embedding (upper left part)**
+                        We convert text into tokens (numbers), e.g. "AI is powerful" → [7412, 318, 5939].
+
+                        2️⃣ **Positional embeddings → Positional Encoding (connects with Input Embedding)**
+                        We add information about word order – because the model sees them as vectors, without position context.
+
+                        3️⃣ **Layered Encoder → Nx (left middle column)**
+                        This is a repeatedly stacked block: Multi-head Attention → Add & Norm → Feed Forward → Add & Norm.
+                        Each token analyzes the context of other tokens – amplifying important fragments.
+
+                        4️⃣ **Attention → Multi-head Attention (in each layer)**
+                        Several "heads" analyze different relationships in parallel – e.g. meaning, order, distance.
+                        You can see this as the first large rectangle in each layer.
+
+                        5️⃣ **Decoder → Nx (right column)**
+                        Used in generative models (e.g. translation).
+                        Consists of: Masked Attention (to avoid seeing the future), then another Attention
+                        + Feed Forward block.
+
+                        6️⃣ **Output → Linear + Softmax (bottom right corner)**
+                        Here the most probable next token is selected – and the whole thing loops.
+
+                        📌 Question for the group:
+                        "Does this diagram remind you more of a neural network or a text factory?" – activates and
+                        helps relieve tension.
+                    </aside>
+                </section>
+            </section>
+
+            <!-- #endregion -->
+
+            <!-- #region - AI Agents  -->
+
+            <section>
+                <h2>🤖 What are AI agents?</h2>
+                <p class="fragment">AI agents = systems that can independently make decisions and perform
+                    tasks on behalf of the user.</p>
+                <ul>
+                    <li class="fragment">They can analyze data, plan actions, and launch other applications.</li>
+                    <li class="fragment">They often use LLMs (e.g. ChatGPT) and automation tools (e.g. n8n).</li>
+                    <li class="fragment">The goal is to reduce human involvement in simple or repetitive
+                        processes.</li>
+                </ul>
+                <aside class="notes">
+                    <p><strong>Introduction:</strong> AI agents are a very current and exciting topic. Explain
+                        to participants that an agent is not a "magic robot" — it's a program that makes decisions based
+                        on data and predefined rules or AI models.</p>
+                    <p><strong>Key difference:</strong> A chatbot is a conversationalist. An AI agent = a task executor (e.g. find
+                        data, analyze it, send an email, update the CRM system).</p>
+                </aside>
+            </section>
+
+            <section>
+                <h2>📚 Typical components of an AI agent</h2>
+                <ul>
+                    <li class="fragment"><strong>Language model (LLM):</strong> understanding instructions and generating
+                        responses</li>
+                    <li class="fragment"><strong>Task planning:</strong> breaking down into steps, establishing the order of
+                        actions</li>
+                    <li class="fragment"><strong>Tool interfaces:</strong> APIs, plugins, system functions</li>
+                    <li class="fragment"><strong>Memory:</strong> tracking state and interaction history</li>
+                    <li class="fragment"><strong>Monitoring:</strong> checking correctness and safety of actions
+                    </li>
+                </ul>
+                <aside class="notes">
+                    <p>It's important to show that an agent is more than just an LLM. It's a modular system that combines AI models,
+                        tools, and business logic.</p>
+                    <p>Example: an agent can first query a weather API, then make a decision whether to change the delivery plan.
+                    </p>
+                </aside>
+            </section>
+
+            <section>
+                <h2>🚀 Examples of AI agent use cases</h2>
+                <ul>
+                    <li class="fragment">🤖 Business assistants (e.g. booking meetings, preparing reports)</li>
+                    <li class="fragment">🛒 Customer service (e.g. closing tickets, sending updates)</li>
+                    <li class="fragment">🧹 Data management (e.g. automatic database cleaning, data migrations)</li>
+                    <li class="fragment">🔎 Market research (e.g. competitive analysis, trend searching)</li>
+                </ul>
+                <aside class="notes">
+                    <p>Emphasize that agents can genuinely streamline daily processes, not just "chat nicely".</p>
+                    <p>You can ask participants: <strong>What agent would you like to have at your job?</strong>
+                        A great activation question!</p>
+                </aside>
+            </section>
+
+            <section>
+                <h2>⚠️ Risks associated with AI agents</h2>
+                <ul>
+                    <li class="fragment">❌ Incorrect actions (LLM hallucinations + errors in execution)</li>
+                    <li class="fragment">🔒 Lack of process control (e.g. unintended system changes)</li>
+                    <li class="fragment">💬 Communication errors (incorrect responses to clients)</li>
+                    <li class="fragment">⚙️ Failures in complex action sequences</li>
+                    <li class="fragment">📜 Regulations and compliance (especially GDPR / data privacy)</li>
+                </ul>
+                <aside class="notes">
+                    <p>This is a very important slide. Point out that agents can make mistakes even faster than humans —
+                        that's why monitoring, action limits, and test modes are so important.</p>
+                    <p>Give an example: an agent that was supposed to send reminders to clients... accidentally sent the same one 10 times. Or mixed up names.</p>
+                </aside>
+            </section>
+
+            <section>
+                <h2>☕ Coffee break – 15 minutes</h2>
+                <p class="fragment">Time for coffee!<br> We're back at 13:35</p>
+                <aside class="notes">
+                    Coffee break: 15 minutes – check if there's fresh coffee and pastries.
+                </aside>
+            </section>
+
+
+            <section style="font-size: 0.55em;">
+                <h2>🛠️ Workshop: building a simple agent in n8n / Activepieces</h2>
+
+                <p><strong>👉 Scenario:</strong> We're creating an agent that receives a message, analyzes its content, and
+                    automatically saves data to Google Sheets.</p>
+
+                <div style="border: 1px solid #ccc; padding: 10px; margin-top: 15px; background-color: #3a3a3a;">
+                    <h3>📝 Step by step:</h3>
+                    <ul>
+                        <li><strong>1. Set up a trigger:</strong> e.g. webhook or new email message</li>
+                        <li><strong>2. Content processing:</strong> text analysis using GPT or simple rules
+                        </li>
+                        <li><strong>3. Data saving:</strong> create a new row in Google Sheets / Excel Online</li>
+                        <li><strong>4. Monitoring:</strong> add error notification (e.g. email to
+                            administrator)</li>
+                    </ul>
+                </div>
+
+                <p class="fragment"><strong>⏳ Time:</strong> 20–25 minutes for building + 5 minutes for demo</p>
+
+                <aside class="notes">
+                    <p><strong>Introduction:</strong> The goal of this exercise is to create a simple, real agent without
+                        programming.</p>
+                    <p>n8n or Activepieces are free "no-code/low-code" tools. Prepare 1-2 examples in
+                        case someone has trouble coming up with their own workflow.</p>
+                    <p><strong>Tips:</strong> e.g. receiving a message from Slack, parsing order content,
+                        saving data to Airtable / Notion / Spreadsheet.</p>
+                    <p><strong>Session plan:</strong></p>
+                    <ul>
+                        <li>10 min joint discussion + preparation</li>
+                        <li>15 min building your own workflow</li>
+                        <li>5 min presentation or reflection in chat</li>
+                    </ul>
+                </aside>
+            </section>
+
+            <section>
+                <h2>✅ Summary: AI Agents</h2>
+                <ul>
+                    <li class="fragment">🚀 Agents = autonomous systems for task execution</li>
+                    <li class="fragment">🛠️ They combine LLMs, APIs, and automation</li>
+                    <li class="fragment">⚖️ They require monitoring and control</li>
+                    <li class="fragment">🌟 Great potential in business and automation</li>
+                </ul>
+                <aside class="notes">
+                    <p><strong>Section summary:</strong> Remind that agents are a very forward-looking topic, but
+                        also one requiring responsibility and good risk management.</p>
+                    <p>❓ End with a question to the group: <br> "If you were to create your own agent – what would it do? How
+                        would it help you?"</p>
+                </aside>
+            </section>
+
+            <!-- #endregion -->
+
+
+            <!-- #region - AI capabilities and limitations  -->
+            <section style="font-size: 0.95em;">
+                <h2>💪 What can AI really do?</h2>
+                <ul>
+                    <li class="fragment">✅ Create texts, code, summaries</li>
+                    <li class="fragment">✅ Answer questions about known facts</li>
+                    <li class="fragment">✅ Process large amounts of data (e.g. reviews, logs, contracts)</li>
+                    <li class="fragment">✅ Help with decision-making</li>
+                </ul>
+                <aside class="notes">
+                    It's not magic – but it's not science fiction either. In many areas AI is already working and delivering real
+                    savings.
+                    Do a quick "who has used..." in the chat (ChatGPT, Copilot, Claude, etc.)
+                </aside>
+            </section>
+
+            <section style="font-size: 0.95em;">
+                <h2>⚠️ Where does AI fail (as of today)?</h2>
+                <ul>
+                    <li class="fragment">❌ Hallucinations – fabricating answers or sources</li>
+                    <li class="fragment">❌ Lack of current knowledge (unless we apply RAG)</li>
+                    <li class="fragment">❌ Doesn't understand context "like a human" – only statistically</li>
+                    <li class="fragment">❌ Sensitive data? Not every AI can use them</li>
+                </ul>
+                <aside class="notes">
+                    AI "doesn't know" – it only "guesses as best it can". That's the source of its strength and weakness.
+                    Tell a brief story about how a model made up a bibliography or answered very confidently –
+                    but incorrectly.
+                </aside>
+            </section>
+
+            <section style="font-size: 0.95em;">
+                <h2>🧪 Mini-workshop: AI applications</h2>
+
+                <p class="fragment">Pick one example from work / life:</p>
+                <ul>
+                    <li class="fragment">📄 Generating summaries from documents</li>
+                    <li class="fragment">🎧 Classifying customer reviews</li>
+                    <li class="fragment">👩‍💻 Assistant for writing tests</li>
+                    <li class="fragment">📩 Classifying helpdesk tickets</li>
+                </ul>
+
+                <p class="fragment" style="margin-top: 1em;">
+                    👉 Type in the chat: <strong>will this work, and why yes / no?</strong>
+                </p>
+
+                <aside class="notes">
+                    You can moderate the chat and pick a few interesting comments to discuss.
+                    Ask: "Has anyone tried this in a real project already?"
+                </aside>
+            </section>
+
+            <section>
+
+
+                <section style="font-size: 0.95em;">
+                    <h2>📚 Case studies: AI in practice</h2>
+
+                    <div class="fragment" style="margin-bottom: 1em;">
+                        ✅ <strong>IT Support:</strong> AI classifies tickets → significant time savings
+                    </div>
+                    <div class="fragment" style="margin-bottom: 1em;">
+                        ✅ <strong>Marketing:</strong> AI writes campaign headlines → better CTR (after human review)
+                    </div>
+                    <div class="fragment" style="margin-bottom: 1em;">
+                        ❌ <strong>AI as a financial advisor:</strong> model answers with confidence, but incorrectly
+                        (hallucinations)
+                    </div>
+                    <div class="fragment">
+                        ❌ <strong>AI as a legal analyst:</strong> fabricated precedents – model sounded smart, but
+                        was lying
+                    </div>
+
+                    <aside class="notes">
+                        Show that AI works great for some tasks – but you need to understand its limitations.
+                        It's ideal for accelerating human work, but not for full autonomy (yet).
+                    </aside>
+                </section>
+
+                <section style="font-size: 0.95em;">
+                    <h2>🌍 Unconventional AI applications</h2>
+                    <ul>
+                        <li class="fragment">🎨 Museums – AI for describing artworks for the visually impaired</li>
+                        <li class="fragment">🏗️ Construction – predicting equipment failures</li>
+                        <li class="fragment">🚜 Agriculture – drones and AI for soil and crop analysis</li>
+                        <li class="fragment">🧘‍♀️ Wellness – AI analyzing breathing and stress through voice</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- #endregion -->
+
+            <!-- #region - Implementing AI in the company  -->
+
+            <section>
+                <section>
+                    <h2>🏢 AI implementation – case: helpdesk in a large company</h2>
+                    <ol>
+                        <li class="fragment"><strong>Problem:</strong> many tickets, repetitive questions</li>
+                        <li class="fragment"><strong>Data:</strong> 10,000 tickets, some labeled manually</li>
+                        <li class="fragment"><strong>Model:</strong> classifier or LLM with a prompt</li>
+                        <li class="fragment"><strong>Prototype:</strong> category suggestion + suggested answer</li>
+                    </ol>
+                    <aside class="notes">
+                        Tell it as a story – "at company X, helpdesk employees processed hundreds of tickets daily,
+                        and 80% of them were about 5 topics..."
+                    </aside>
+                </section>
+
+                <section>
+                    <h2>🚀 What does AI project delivery look like?</h2>
+                    <ul>
+                        <li class="fragment">1️⃣ Identify the problem → What is repetitive / time-consuming?</li>
+                        <li class="fragment">2️⃣ Data → Do we have data? What quality?</li>
+                        <li class="fragment">3️⃣ Choose an approach → Classical model? LLM + prompt? RAG?</li>
+                        <li class="fragment">4️⃣ Test with users → Feedback > accuracy</li>
+                        <li class="fragment">5️⃣ Maintenance → Monitor effectiveness, update</li>
+                    </ul>
+                    <aside class="notes">
+                        This slide gives a broader picture of the process. You can compare it to the DevOps cycle: plan, prototype,
+                        deploy, monitor.
+                    </aside>
+                </section>
+
+            </section>
+
+            <!-- #endregion -->
+
+            <!-- #region - Supplementary slides - sensitive data, costs and realities, project management  -->
+
+            <section style="font-size: 0.8em;">
+                <h2>🔒 Can I put this into ChatGPT?</h2>
+
+                <p class="fragment">Imagine: you've just had a meeting with a client, you have the minutes and... an idea: I'll throw this into
+                    AI, let it make a summary.</p>
+
+                <p class="fragment">💥 Except that text contains client data, tax ID, project name, and something that hasn't
+                    gone public yet.</p>
+
+                <ul style="margin-top: 1em;">
+                    <li class="fragment">🧾 Public models (e.g. ChatGPT) may store data – don't submit
+                        confidential information</li>
+                    <li class="fragment">🛡️ Recommended: local models, custom pipelines, access control</li>
+                    <li class="fragment">⚖️ Rule: anything you wouldn't paste on company-wide Slack – don't submit
+                        to AI</li>
+                </ul>
+
+                <aside class="notes">
+                    Show participants a real-life example – "I had an email, wanted to summarize it, but stopped because it was
+                    client data".
+                    Mention that models like ChatGPT are not GDPR-compliant "out of the box".
+                </aside>
+            </section>
+
+            <section style="font-size: 0.8em;">
+                <h2>💰 Who pays for this – AI costs</h2>
+
+                <ul>
+                    <li class="fragment">📈 AI models can generate value – but also significant token, GPU, and
+                        operational time consumption</li>
+                    <li class="fragment">🔧 Fine-tuning = training cost, RAG = integration cost</li>
+                    <li class="fragment">📊 Choosing a model is often a trade-off: speed vs quality vs price</li>
+                </ul>
+
+                <aside class="notes">
+                    Say with a smile: "AI is free only when it doesn't work" 😄
+                    It's worth educating the team that AI is also a project – with a budget, measurement, and trade-offs.
+
+                    Build a story: "In one project, we had to choose: train a model for 3 weeks or
+                    implement RAG with existing documentation. The client chose RAG. The team had a product in 5 days."
+                    Participants should feel that AI costs are not just money – they're also the cost of technical decisions.
+                </aside>
+            </section>
+
+            <section style="font-size: 0.8em;">
+                <h2>📦 AI Delivery ≠ a regular project</h2>
+
+                <p class="fragment">Classic IT: brief → backlog → deliver</p>
+                <p class="fragment">AI: <strong>hypothesis → experiment → improve → improve again</strong></p>
+
+                <ul style="margin-top: 1em;">
+                    <li class="fragment">📅 AI projects are experimental in nature – you test, measure, iterate
+                    </li>
+                    <li class="fragment">📊 Results often depend more on data than on the model itself</li>
+                    <li class="fragment">🧠 AI success = technology + organizational culture + team competencies</li>
+                </ul>
+
+                <aside class="notes">
+                    Compare AI to cooking a new dish – you need to test proportions, baking time, spices.
+                    It's not an MVP in a sprint – it's a process that requires reflection and measuring results.
+                    A great topic for discussion among project leaders.
+                </aside>
+            </section>
+
+            <section style="font-size: 0.8em;">
+                <h2>🧠 AI myths – and what's the reality?</h2>
+
+                <table style="font-size: 0.9em;">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left;">❌ Myth</th>
+                            <th style="text-align:left;">✅ Reality</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fragment">"AI will replace all humans"</td>
+                            <td class="fragment">AI supports humans in repetitive tasks and aids analysis</td>
+                        </tr>
+                        <tr>
+                            <td class="fragment">"Just give it data and AI will work"</td>
+                            <td class="fragment">Data must be good, contextual, and understandable for the model</td>
+                        </tr>
+                        <tr>
+                            <td class="fragment">"AI always knows what it's saying"</td>
+                            <td class="fragment">AI generates probable answers, but can "hallucinate"</td>
+                        </tr>
+                        <tr>
+                            <td class="fragment">"You don't need to code to use AI"</td>
+                            <td class="fragment">That's true – but you need to think critically and formulate needs clearly
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fragment">"The bigger the model, the better"</td>
+                            <td class="fragment">Not always – sometimes a smaller but better-fitted model is superior
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <aside class="notes">
+                    This slide works as a "breather before the end". It helps organize knowledge and emphasize critical
+                    thinking.
+                    Encourage participants to add their own "myth from work" or what they themselves once thought about AI.
+
+                    For the "AI will replace humans" myth, you can add this story:
+
+                    "At one bank, AI was deployed to analyze credit documents. The model worked great – faster,
+                    more accurately, without typos. But... after a few weeks, the team noticed that clients were less satisfied.
+                    Why? Because the model didn't ask questions. It didn't notice context – that someone started a business after a long
+                    break, or that the applicant submitted paperwork late because they were in the hospital.
+                    Ultimately, AI stayed – but as support. Humans returned to the front line. Because AI doesn't converse. AI
+                    doesn't ask: 'how can I help?'."
+
+                    This is a story about how technology doesn't displace empathy, negotiation, intuition – it only supplements them. And
+                    that's worth reminding people about today.
+                </aside>
+            </section>
+
+
+
+            <!-- #endregion -->
+
+            <!-- #region - Prompt engineering  -->
+
+            <section style="font-size: 0.95em;">
+                <h2>💬 What is a prompt?</h2>
+                <p class="fragment">It's <strong>a command you give to AI</strong> – a question, a task, context.</p>
+                <p class="fragment">AI doesn't know what you mean – it only knows what you wrote.</p>
+                <p class="fragment">A good prompt = precision, clarity, reduced ambiguity</p>
+                <aside class="notes">
+                    A prompt is like a message to a very smart, but very literal colleague.
+                    If you say "write a report", they'll do it. But if you don't say WHAT KIND and FOR WHOM – they might get confused.
+                </aside>
+            </section>
+
+            <section style="font-size: 0.95em;">
+                <h2>❌ Bad prompt vs ✅ Good prompt</h2>
+
+                <div class="fragment" style="margin-bottom: 2em;">
+                    <strong>❌ Bad prompt:</strong> <code>Generate tests for the application</code><br />
+                    🔍 No context, unclear what tests, what application
+                </div>
+
+                <div class="fragment">
+                    <strong>✅ Good prompt:</strong> <br />
+                    <code>
+                    Write 3 test cases for a web login application.<br />
+                    The application has 2 fields (email, password), client-side validation, and handles HTTP errors.
+                  </code>
+                </div>
+
+                <aside class="notes">
+                    Show the difference between a "general question" and a precise task.
+                    AI works great if it knows exactly what you're asking for. Sounds trivial – but it makes the difference.
+                </aside>
+            </section>
+
+            <section style="font-size: 0.95em;">
+                <h2>📏 5 rules for effective prompting</h2>
+                <ul>
+                    <li class="fragment">🎯 1. Be specific – what exactly do you want to get?</li>
+                    <li class="fragment">🔢 2. Specify the format (list? table? JSON?)</li>
+                    <li class="fragment">📄 3. Add context – who, what, where, why?</li>
+                    <li class="fragment">🧱 4. Limit scope – e.g. "max 100 words", "3 examples"</li>
+                    <li class="fragment">♻️ 5. Test and iterate – a prompt is a process, not a one-shot</li>
+                </ul>
+                <aside class="notes">
+                    Talk about the trial and error method. Even the best prompt engineers start from a rough
+                    draft – then improve.
+                    It's worth showing – even if you teach AI, you are the creator of the interaction.
+                </aside>
+            </section>
+
+            <section style="font-size: 0.9em;">
+                <h2>✍️ Building a prompt step by step</h2>
+
+                <pre style="padding-bottom: 1em;">
+                  <code class="language-python" data-id="prompt-example" data-trim data-fragment-index="1">
+              prompt = "Write tests"
+                  </code>
+                  <code style="overflow: hidden;" class="language-python fragment" data-id="prompt-example" data-trim data-fragment-index="2">
+              prompt = "Write unit tests for a login form (email and password)"
+                  </code>
+                  <code class="language-python fragment" data-id="prompt-example" data-trim data-fragment-index="3">
+              prompt = (
+                "Generate 3 unit tests for a login form.\n"
+                "The form contains email and password fields, with client-side validation.\n"
+                "Response: bulleted list."
+              )
+                  </code>
+                </pre>
+
+                <pre class="fragment" style="padding-top: 3em;"><code class="language-python" data-trim>
+              # Expected response (simulated)
+              [
+                "✅ Validation of successful login with correct credentials.",
+                "❌ Error when email field is empty.",
+                "❌ Error when password is too short."
+              ]
+                </code></pre>
+
+                <aside class="notes">
+                    This slide shows the evolution of a prompt and its impact on response quality.
+                    Ask the question: "How often do you provide such context to the model? Does AI always know what we mean?"
+                </aside>
+            </section>
+
+
+            <section style="font-size: 0.95em;">
+                <h2>✍️ Workshop: write your own prompt</h2>
+
+                <p class="fragment">Task: come up with your own prompt that solves a real problem from your work.</p>
+                <p class="fragment">👉 You can start with the form: <code>Write X for Y in the context of Z</code></p>
+                <p class="fragment">✉️ Type it in the chat or in a document – we'll discuss a few out loud!</p>
+
+                <aside class="notes">
+                    Ask participants to create a prompt for something they actually do – tests, data analysis,
+                    a report, client advice.
+                    Comment on examples, show how they can be improved. This is the most practical part!
+                </aside>
+            </section>
+
+            <section style="font-size: 0.9em;">
+                <h2>🌟 Advanced version: conditional prompt</h2>
+
+                <p class="fragment">🎯 Task: create a prompt that contains conditional or structural instructions.</p>
+
+                <p class="fragment">➡️ e.g. "if the input is about A – do X, if B – do Y"</p>
+
+                <p class="fragment" style="margin-top: 1.2em;"><strong>Example:</strong></p>
+                <blockquote class="fragment"
+                    style="font-size: 0.85em; padding: 0.5em; border-radius: 6px; text-align: left; line-height: 1.4;">
+                    You are an AI customer assistant. If the question is about login – explain password reset.<br />
+                    If it's about payments – provide a link to the FAQ.<br />
+                    The response should be concise, polite, and in English.
+                </blockquote>
+
+                <p class="fragment" style="margin-top: 1em; font-size: 0.85em;">
+                    💡 Want more? Add a required <strong>response format</strong>, e.g. table, JSON, or list.
+                </p>
+
+                <aside class="notes">
+                    This is a prompt "with logic" – it allows building agents that react to context. Great e.g. for chatbots,
+                    helpdesks, ticket analysis.
+                </aside>
+            </section>
+
+            <section style="font-size: 0.7em;">
+                <h2>🌌 Challenge ✨✨: design an AI use case</h2>
+
+                <p class="fragment">🎯 Choose a real problem from your work and design its solution with AI.</p>
+
+                <ul style="margin-top: 1em;">
+                    <li class="fragment">🔍 What do you want to achieve?</li>
+                    <li class="fragment">🤖 What type of model? (Foundation / Fine-tuned / RAG)</li>
+                    <li class="fragment">💬 What should the prompt look like (logic, conditions, roles)?</li>
+                    <li class="fragment">📄 What response format do you expect (text, list, JSON)?</li>
+                </ul>
+
+                <div class="fragment" style="margin-top: 1.5em;">
+                    <p><strong>📘 Example – HR assistant:</strong></p>
+                    <blockquote
+                        style="font-size: 0.85em; padding: 1em; border-radius: 6px; max-width: 800px; margin: auto; line-height: 1.4;">
+                        Read the CV and assess the fit for a Frontend Developer role.<br />
+                        If the candidate has more than 3 years of experience – add: "ready for interview".<br />
+                        If not – list the gaps. Format: list + comment.
+                    </blockquote>
+                </div>
+
+                <aside class="notes">
+                    This task allows participants to use everything they've learned: prompting, logic, model types,
+                    goal, and format.
+                    Comment on participants' answers – show what works and what could be refined further.
+                </aside>
+            </section>
+
+            <!-- #endregion -->
+
+            <!-- #region - Summary  -->
+            <section style="font-size: 0.95em;">
+                <h2>🧠 What did you take away from today?</h2>
+                <ul>
+                    <li class="fragment">💡 What will you remember the most?</li>
+                    <li class="fragment">🔧 What would you like to try in your work?</li>
+                    <li class="fragment">🤔 What surprised or intrigued you?</li>
+                </ul>
+                <p class="fragment" style="margin-top: 1em;">📝 Write one sentence in the chat or save it for yourself!
+                </p>
+                <aside class="notes">
+                    Encourage self-reflection – they don't have to write, but many participants like to summarize briefly.
+                    You can also ask for an emoji reaction: 👍 if the training was useful, 🔁 if they'll apply something, ❓
+                    if they want to dive deeper.
+                </aside>
+            </section>
+
+
+            <section style="font-size: 0.95em;">
+                <h2>🚀 Where can you continue to develop?</h2>
+                <ul>
+                    <li class="fragment">📘 <strong>Hugging Face</strong> – open-source models, playgrounds</li>
+                    <li class="fragment">🧠 <strong>OpenAI Cookbook</strong> – specific examples of GPT usage</li>
+                    <li class="fragment">🛠️ <strong>Prompt Engineering Guide</strong> – collection of patterns and frameworks
+                    </li>
+                    <li class="fragment">🎓 <strong>Coursera, edX, DeepLearning.AI</strong> – courses with certificates</li>
+                    <li class="fragment">📚 <strong>Recommended books:</strong> You Look Like a Thing... / Deep Learning
+                        with Python</li>
+                </ul>
+                <aside class="notes">
+                    They don't have to memorize this – they can take a screenshot or ask you for a follow-up PDF.
+                    Ask: "Do you have your own resources that helped you grow?" – you can add them to the list.
+                </aside>
+            </section>
+
+            <section style="font-size: 0.95em;">
+                <h2>🙋‍♀️ Any questions? Was something unclear?</h2>
+                <p class="fragment">🧵 Now it's time for an open discussion</p>
+                <p class="fragment" style="margin-top: 1em;">🎤 If you'd like – you can also simply say what you
+                    liked (or didn't)</p>
+                <aside class="notes">
+                    Create a safe space – thank them for participation, praise specific individuals.
+                    Make them feel it was valuable time – and that they can come back with questions even later.
+                </aside>
+            </section>
+
+            <!-- #endregion -->
+
+        </div>
+    </div>
+
+    <script src="../../dist/reveal.js"></script>
+    <script src="../../plugin/notes/notes.js"></script>
+    <script src="../../plugin/markdown/markdown.js"></script>
+    <script src="../../plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+        });
+    </script>
+
+</body>
